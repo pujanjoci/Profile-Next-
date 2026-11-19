@@ -109,7 +109,7 @@ export default function ResumePage() {
     {
       role: 'Freelance Web Developer & UI Designer',
       company: 'Freelance Client Solutions',
-      period: '2025 – Present',
+      period: '2026 – Present',
       location: 'Remote',
       details: [
         'WhiteZebra Consulting Pvt Ltd — Designed and engineered corporate web application & brand system (https://whitezebraconsulting.com/).',
@@ -120,7 +120,7 @@ export default function ResumePage() {
     {
       role: 'WEB & Graphic Designer',
       company: 'Professional Edge Global',
-      period: 'May 2025 – Nov 2025',
+      period: 'May 2025 – June 2026',
       location: 'Nepal',
       details: [
         'Designed, developed, and maintained core corporate web portals for main enterprise and sister companies.',
