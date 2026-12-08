@@ -1,11 +1,6 @@
-import { createPageMetadata } from '../seo'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = createPageMetadata({
-  title: 'Contact & Inquiries',
-  description:
-    'Contact Pujan Joshi for web design collaborations, full-stack React and Next.js development projects, and technical consulting.',
-  path: '/contact',
-})
+export const metadata = pageMeta.contact
 
 export default function ContactLayout({ children }: { children: React.ReactNode }) {
   return children

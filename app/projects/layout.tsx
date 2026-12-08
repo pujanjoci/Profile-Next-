@@ -1,11 +1,13 @@
-import { createPageMetadata } from '../seo'
+import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = createPageMetadata({
-  title: 'Projects & Work Showcase',
-  description:
-    'Explore the portfolio of web applications, interactive simulations, e-commerce storefronts, and UI/UX design systems engineered by Pujan Joshi.',
-  path: '/projects',
-})
+export const metadata: Metadata = {
+  ...pageMeta.projects,
+  title: {
+    default: 'Web Design & Development Projects',
+    template: '%s | Pujan Joshi',
+  },
+}
 
 export default function ProjectsLayout({ children }: { children: React.ReactNode }) {
   return children

@@ -173,7 +173,7 @@ export default function AppleCardTestimonial({ testimonial, index = 0 }: AppleCa
               </div>
 
               <div className="overflow-hidden">
-                <p className="text-xs sm:text-sm font-medium line-clamp-2 italic text-slate-800 dark:text-slate-100 leading-snug">
+                <p className="type-small font-medium line-clamp-2 text-slate-800 dark:text-slate-100 leading-snug">
                   &ldquo;{testimonial.text}&rdquo;
                 </p>
                 <div className="flex items-center gap-1 mt-1 text-amber-400">
@@ -196,7 +196,7 @@ export default function AppleCardTestimonial({ testimonial, index = 0 }: AppleCa
               </div>
 
               {/* Interactive Flip Badge */}
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-orange-600 dark:text-orange-400 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-orange-500/30 group-hover:scale-105 transition-transform">
+              <div className="flex items-center gap-1 text-[11px] font-semibold text-purple-600 dark:text-purple-400 bg-white/60 dark:bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-purple-500/30 group-hover:scale-105 transition-transform">
                 <RotateCw className="w-3 h-3 animate-spin-slow" />
                 <span>Flip</span>
               </div>
@@ -233,7 +233,7 @@ export default function AppleCardTestimonial({ testimonial, index = 0 }: AppleCa
 
             {/* Full Testimonial Body */}
             <div className="relative z-10 my-auto py-1">
-              <p className="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-relaxed font-normal italic">
+              <p className="type-small text-slate-800 dark:text-slate-200 leading-relaxed font-normal">
                 &ldquo;{testimonial.text}&rdquo;
               </p>
             </div>
@@ -241,7 +241,7 @@ export default function AppleCardTestimonial({ testimonial, index = 0 }: AppleCa
             {/* Back Footer: Location & External CTA */}
             <div className="relative z-10 flex items-center justify-between pt-2 border-t border-slate-400/20 dark:border-white/10">
               <div className="flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-400">
-                <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-purple-500 shrink-0" />
                 <span className="truncate max-w-[140px]">{testimonial.location}</span>
               </div>
 
@@ -251,7 +251,7 @@ export default function AppleCardTestimonial({ testimonial, index = 0 }: AppleCa
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-500 text-white hover:bg-orange-600 transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-500 text-white hover:bg-purple-600 transition-colors shadow-sm"
               >
                 <span>Visit Site</span>
                 <ExternalLink className="w-3.5 h-3.5" />

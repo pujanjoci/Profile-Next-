@@ -14,7 +14,8 @@ import {
 } from 'lucide-react'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import { siteConfig } from '../seo'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/schema'
 import {
   EditorialReveal,
   EditorialSectionHeader,
@@ -238,7 +239,7 @@ function BayWindowRing({
           <button
             type="button"
             onClick={() => rotateByStep(1)}
-            className="inline-flex h-8 w-8 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
             aria-label="Rotate left"
           >
             <ChevronLeft size={14} />
@@ -246,7 +247,7 @@ function BayWindowRing({
           <button
             type="button"
             onClick={() => setAutoRotate((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 h-8 px-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[10px] font-mono uppercase tracking-widest text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[10px] font-mono uppercase tracking-widest text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
           >
             {autoRotate ? <Pause size={11} /> : <Play size={11} />}
             <span>{autoRotate ? 'Pause Orbit' : 'Auto Orbit'}</span>
@@ -254,7 +255,7 @@ function BayWindowRing({
           <button
             type="button"
             onClick={() => rotateByStep(-1)}
-            className="inline-flex h-8 w-8 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
             aria-label="Rotate right"
           >
             <ChevronRight size={14} />
@@ -307,7 +308,7 @@ function BayWindowRing({
                 />
                 <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-white flex items-end justify-between">
                   <div>
-                    <span className="block text-[10px] font-mono text-orange-400">
+                    <span className="block text-[10px] font-mono text-purple-400">
                       {photo.id}
                     </span>
                     <span className="block text-xs font-display font-bold leading-tight">
@@ -350,33 +351,16 @@ export default function GalleryPage() {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [lightboxIndex])
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Gallery',
-        item: `${siteConfig.url}/gallery`,
-      },
-    ],
-  }
-
   const activePhoto =
     lightboxIndex !== null ? GALLERY_PHOTOS[lightboxIndex] : null
 
   return (
     <main className="min-h-screen editorial-section overflow-x-hidden transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Gallery', path: '/gallery' },
+        ])}
       />
       <Header />
 
@@ -386,12 +370,12 @@ export default function GalleryPage() {
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
               <li>
-                <Link href="/" className="hover:text-orange-500 transition-colors">
+                <Link href="/" className="hover:text-purple-500 transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-orange-500 font-semibold">
+              <li aria-current="page" className="text-purple-500 font-semibold">
                 Gallery
               </li>
             </ol>
@@ -407,7 +391,7 @@ export default function GalleryPage() {
             rightContent={
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 px-5 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
               >
                 <span>All 23 Projects</span>
                 <ArrowUpRight size={14} />
@@ -423,7 +407,7 @@ export default function GalleryPage() {
               <EditorialReveal key={photo.id} delay={(index % 3) * 0.06}>
                 <figure
                   onClick={() => setLightboxIndex(index)}
-                  className="group cursor-pointer border border-[var(--ed-border)] bg-[var(--ed-surface)] p-3 hover:border-orange-500 transition-colors"
+                  className="group cursor-pointer border border-[var(--ed-border)] bg-[var(--ed-surface)] p-3 hover:border-purple-500 transition-colors"
                 >
                   <div className="relative aspect-[4/5] w-full overflow-hidden bg-neutral-900">
                     <Image
@@ -439,7 +423,7 @@ export default function GalleryPage() {
                   </div>
                   <figcaption className="pt-3 flex items-center justify-between gap-2">
                     <div>
-                      <h3 className="font-display text-sm font-bold text-[var(--ed-text)] group-hover:text-orange-500 transition-colors">
+                      <h3 className="font-display text-sm font-bold text-[var(--ed-text)] group-hover:text-purple-500 transition-colors">
                         {photo.title}
                       </h3>
                       <p className="text-xs text-[var(--ed-muted)]">
@@ -472,7 +456,7 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setBookMode('portraits')}
                   className={`px-3 py-1 text-[10px] font-mono uppercase tracking-widest transition-colors cursor-pointer ${bookMode === 'portraits'
-                      ? 'bg-orange-500 text-white font-semibold'
+                      ? 'bg-purple-500 text-white font-semibold'
                       : 'text-[var(--ed-muted)] hover:text-[var(--ed-text)]'
                     }`}
                 >
@@ -482,7 +466,7 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setBookMode('projects')}
                   className={`px-3 py-1 text-[10px] font-mono uppercase tracking-widest transition-colors cursor-pointer ${bookMode === 'projects'
-                      ? 'bg-orange-500 text-white font-semibold'
+                      ? 'bg-purple-500 text-white font-semibold'
                       : 'text-[var(--ed-muted)] hover:text-[var(--ed-text)]'
                     }`}
                 >
@@ -513,7 +497,7 @@ export default function GalleryPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="font-mono text-xs uppercase tracking-widest">
-              <span className="text-orange-400 font-semibold">
+              <span className="text-purple-400 font-semibold">
                 {activePhoto.id} / 09
               </span>
               <span className="mx-2 text-white/30">—</span>
@@ -522,7 +506,7 @@ export default function GalleryPage() {
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
-              className="inline-flex h-10 w-10 items-center justify-center border border-white/20 bg-white/10 text-white hover:border-orange-500 hover:text-orange-400 transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 items-center justify-center border border-white/20 bg-white/10 text-white hover:border-purple-500 hover:text-purple-400 transition-colors cursor-pointer"
               aria-label="Close lightbox"
             >
               <X size={18} />
@@ -542,7 +526,7 @@ export default function GalleryPage() {
                   GALLERY_PHOTOS.length
                 )
               }
-              className="absolute left-0 sm:left-4 z-20 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white hover:border-orange-500 hover:text-orange-400 transition-colors cursor-pointer"
+              className="absolute left-0 sm:left-4 z-20 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white hover:border-purple-500 hover:text-purple-400 transition-colors cursor-pointer"
               aria-label="Previous image"
             >
               <ChevronLeft size={20} />
@@ -565,7 +549,7 @@ export default function GalleryPage() {
               onClick={() =>
                 setLightboxIndex((lightboxIndex + 1) % GALLERY_PHOTOS.length)
               }
-              className="absolute right-0 sm:right-4 z-20 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white hover:border-orange-500 hover:text-orange-400 transition-colors cursor-pointer"
+              className="absolute right-0 sm:right-4 z-20 inline-flex h-11 w-11 items-center justify-center border border-white/20 bg-black/60 text-white hover:border-purple-500 hover:text-purple-400 transition-colors cursor-pointer"
               aria-label="Next image"
             >
               <ChevronRight size={20} />
@@ -589,7 +573,7 @@ export default function GalleryPage() {
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   className={`relative h-12 w-10 overflow-hidden border transition-all cursor-pointer shrink-0 ${idx === lightboxIndex
-                      ? 'border-orange-500 scale-105'
+                      ? 'border-purple-500 scale-105'
                       : 'border-white/20 opacity-50 hover:opacity-100'
                     }`}
                   aria-label={`View ${item.title}`}

@@ -1,0 +1,60 @@
+# Pujan Joshi
+
+> Pujan Joshi is a freelance web designer and frontend developer based in Bhaktapur, Nepal (Kathmandu Valley). He designs and builds fast, responsive websites and web apps with Next.js, React, TypeScript and Tailwind CSS, and designs interfaces in Figma. He is available for freelance work in Nepal and remotely worldwide.
+
+## Key facts
+
+- Roles: freelance web designer, frontend developer, UI/UX designer
+- Location: Bhaktapur, Kathmandu Valley, Nepal
+- Stack: Next.js, React, TypeScript, Tailwind CSS, JavaScript; Node.js, Express, Supabase, MySQL, Socket.io; Figma, Photoshop, Illustrator, Canva
+- Experience: freelance web developer and UI designer (2025 to present); web and graphic designer at Professional Edge Global, Kathmandu (2025); design internships at Chainge Digital and Bisava Technology (2024)
+- Education: Bachelor in Information Management (BIM), Nepal Commerce Campus, Tribhuvan University
+- Contact: contact@pujan-joshi.com.np (typically replies within 24 hours)
+
+## Core pages
+
+- [Home](https://www.pujan-joshi.com.np/): overview, featured work and testimonials
+- [Services](https://www.pujan-joshi.com.np/services): UI/UX design, custom Next.js development, e-commerce, interactive experiences, technical SEO and performance audits
+- [Projects](https://www.pujan-joshi.com.np/projects): all 23 case studies
+- [About](https://www.pujan-joshi.com.np/about): background and approach
+- [Resume](https://www.pujan-joshi.com.np/resume): full work history and skills
+- [Contact](https://www.pujan-joshi.com.np/contact): hire Pujan for a project
+
+## Services
+
+- [UI/UX Designer & Interface Design](https://www.pujan-joshi.com.np/services#ui-ux): Figma design systems, wireframes, high-fidelity prototypes and responsive layouts
+- [Custom React & Next.js Development](https://www.pujan-joshi.com.np/services#architecture): React, Next.js (App Router), TypeScript and Tailwind CSS web applications
+- [E-Commerce Website Development](https://www.pujan-joshi.com.np/services#web-apps): scalable storefronts, dynamic carts, catalog filtering and checkout workflows
+- [Simulations & Interactive Concept Sites](https://www.pujan-joshi.com.np/services#performance): browser-based desktop OS simulations and CLI portfolio concepts
+- [Search Engine Optimization (SEO)](https://www.pujan-joshi.com.np/services#seo): technical SEO, semantic markup, canonical architecture, sitemaps and JSON-LD schemas
+- [Performance Optimization & Audits](https://www.pujan-joshi.com.np/services#audits): Core Web Vitals optimization, image pipelines, zero-CLS layouts and bundle tuning
+
+## Client and company websites
+
+- [White Zebra Consulting](https://www.pujan-joshi.com.np/projects/white-zebra-consulting): consulting company website
+- [Professional Edge Global](https://www.pujan-joshi.com.np/projects/professional-edge-global): corporate website, Kathmandu
+- [Everest Claims](https://www.pujan-joshi.com.np/projects/everest-claims): insurance and claims services website
+- [SSuresh & Associates](https://www.pujan-joshi.com.np/projects/ssuresh-associates): accounting and consulting firm website
+- [Archio Designs](https://www.pujan-joshi.com.np/projects/archio-designs): architecture and interior design showcase
+
+## Web apps, e-commerce and games
+
+- [Windows 11 Simulation](https://www.pujan-joshi.com.np/projects/windows-portfolio): full desktop OS simulation in the browser
+- [Modern E-Commerce](https://www.pujan-joshi.com.np/projects/ecommerce-website): Next.js storefront
+- [Novel Editor](https://www.pujan-joshi.com.np/projects/novel-editor): Notion-style editor with AI autocomplete
+- [Imposter Game](https://www.pujan-joshi.com.np/projects/imposter-game): real-time multiplayer game with Socket.io
+- [The Grand](https://www.pujan-joshi.com.np/projects/the-grand): hotel management system
+- [SewaYatra](https://www.pujan-joshi.com.np/projects/sewayatra): bus ticketing app
+
+## Profiles
+
+- [GitHub](https://github.com/pujanjoci)
+- [LinkedIn](https://www.linkedin.com/in/pujan-joshi-np/)
+- [X / Twitter](https://x.com/pujanjoshi3)
+
+## Optional
+
+- [Windows 11 portfolio edition](https://window.pujan-joshi.com.np)
+- [Terminal portfolio edition](https://terminal.pujan-joshi.com.np)
+- [Developer blog](https://blog.pujan-joshi.com.np)
+- [Full project directory](https://www.pujan-joshi.com.np/projects)

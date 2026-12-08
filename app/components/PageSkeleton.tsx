@@ -25,9 +25,9 @@ function SkeletonLine({ className = '' }: { className?: string }) {
 function SectionHeadingSkeleton() {
   return (
     <div className="mx-auto mb-12 flex max-w-xl flex-col items-center gap-4 text-center">
-      <SkeletonLine className="h-4 w-32 bg-orange-200/80 dark:bg-orange-500/20" />
+      <SkeletonLine className="h-4 w-32 bg-purple-200/80 dark:bg-purple-500/20" />
       <SkeletonLine className="h-10 w-64 sm:h-12" />
-      <SkeletonLine className="h-1 w-24 bg-orange-300/80 dark:bg-orange-500/30" />
+      <SkeletonLine className="h-1 w-24 bg-purple-300/80 dark:bg-purple-500/30" />
       <SkeletonLine className="h-4 w-full max-w-md" />
       <SkeletonLine className="h-4 w-4/5 max-w-sm" />
     </div>
@@ -45,10 +45,10 @@ function HeroSkeleton() {
 
       <div className="absolute bottom-0 left-0 right-0 flex w-full justify-center overflow-visible">
         <div className="relative flex h-[80vh] max-h-[900px] w-full items-end justify-center md:h-[65vh] lg:h-[75vh]">
-          <div className="absolute bottom-0 left-1/2 aspect-square w-[180%] -translate-x-1/2 translate-y-1/3 rounded-full bg-orange-100/80 blur-xl dark:bg-orange-900/20 md:w-[900px] md:blur-0" />
+          <div className="absolute bottom-0 left-1/2 aspect-square w-[180%] -translate-x-1/2 translate-y-1/3 rounded-full bg-purple-100/80 blur-xl dark:bg-purple-900/20 md:w-[900px] md:blur-0" />
           <SkeletonBox className="relative z-10 h-[72vh] max-h-[760px] w-[min(118vw,650px)] rounded-t-[44%] rounded-b-none bg-slate-200/90 dark:bg-white/10" />
           <div className="absolute bottom-8 z-20 flex items-center gap-2 rounded-full border border-white/30 bg-white/40 p-1 shadow-lg backdrop-blur-md dark:border-white/10 dark:bg-black/30">
-            <SkeletonLine className="h-10 w-28 rounded-full bg-orange-200/90 dark:bg-orange-500/25" />
+            <SkeletonLine className="h-10 w-28 rounded-full bg-purple-200/90 dark:bg-purple-500/25" />
             <SkeletonLine className="h-10 w-24 rounded-full" />
           </div>
         </div>
@@ -66,7 +66,7 @@ function AboutSkeleton() {
           <div className="grid w-full grid-cols-3 gap-4 rounded-[2rem] border border-slate-200 bg-white/80 p-5 shadow-xl shadow-slate-200/40 dark:border-white/5 dark:bg-neutral-900/30 dark:shadow-none">
             {Array.from({ length: 3 }).map((_, index) => (
               <div key={index} className="flex flex-col items-center gap-3">
-                <SkeletonLine className="h-8 w-12 bg-orange-200/80 dark:bg-orange-500/20" />
+                <SkeletonLine className="h-8 w-12 bg-purple-200/80 dark:bg-purple-500/20" />
                 <SkeletonLine className="h-3 w-16" />
               </div>
             ))}
@@ -74,7 +74,7 @@ function AboutSkeleton() {
         </div>
 
         <div className="order-1 flex w-full flex-col items-center gap-6 text-center lg:order-2 lg:w-7/12 lg:items-start lg:text-left">
-          <SkeletonLine className="h-8 w-32 rounded-full bg-orange-200/80 dark:bg-orange-500/20" />
+          <SkeletonLine className="h-8 w-32 rounded-full bg-purple-200/80 dark:bg-purple-500/20" />
           <SkeletonLine className="h-12 w-full max-w-lg" />
           <div className="w-full max-w-2xl space-y-3">
             <SkeletonLine className="h-4 w-full" />
@@ -82,7 +82,7 @@ function AboutSkeleton() {
             <SkeletonLine className="h-4 w-4/5" />
             <SkeletonLine className="h-4 w-10/12" />
           </div>
-          <SkeletonLine className="h-1 w-20 bg-orange-300/80 dark:bg-orange-500/30" />
+          <SkeletonLine className="h-1 w-20 bg-purple-300/80 dark:bg-purple-500/30" />
           <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => (
               <div key={index} className="rounded-2xl border border-slate-200 bg-white/80 p-5 dark:border-white/5 dark:bg-neutral-900/30">
@@ -112,7 +112,7 @@ function ProjectsSkeleton() {
             <SkeletonLine className="h-4 w-12" />
           </div>
           <div className="space-y-4 py-10">
-            <SkeletonLine className="h-10 w-4/5 bg-orange-200/80 dark:bg-orange-500/20" />
+            <SkeletonLine className="h-10 w-4/5 bg-purple-200/80 dark:bg-purple-500/20" />
             <SkeletonLine className="h-4 w-full" />
             <SkeletonLine className="h-4 w-11/12" />
             <div className="flex flex-wrap gap-2 pt-3">
@@ -131,7 +131,7 @@ function ProjectsSkeleton() {
               </div>
               <div className="flex gap-2">
                 <SkeletonLine className="h-10 w-24 rounded-full" />
-                <SkeletonLine className="h-10 w-28 rounded-full bg-orange-200/80 dark:bg-orange-500/20" />
+                <SkeletonLine className="h-10 w-28 rounded-full bg-purple-200/80 dark:bg-purple-500/20" />
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@ function ProjectsSkeleton() {
         <div className="order-first flex min-h-[420px] items-center justify-center overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-2xl shadow-slate-200/50 dark:border-white/10 dark:bg-neutral-950 dark:shadow-none lg:order-last lg:col-span-7">
           <div className="relative flex h-80 w-80 items-center justify-center">
             <SkeletonBox className="absolute h-64 w-44 rotate-[-12deg] rounded-[1.5rem]" />
-            <SkeletonBox className="absolute h-72 w-48 rounded-[1.5rem] bg-orange-200/80 dark:bg-orange-500/20" />
+            <SkeletonBox className="absolute h-72 w-48 rounded-[1.5rem] bg-purple-200/80 dark:bg-purple-500/20" />
             <SkeletonBox className="absolute h-64 w-44 rotate-[12deg] rounded-[1.5rem]" />
           </div>
         </div>
@@ -159,7 +159,7 @@ function ContactSkeleton() {
             <div className="space-y-4">
               {Array.from({ length: 3 }).map((_, index) => (
                 <div key={index} className="flex items-center gap-4 rounded-xl p-3">
-                  <SkeletonBox className="h-11 w-11 rounded-lg bg-orange-200/80 dark:bg-orange-500/20" />
+                  <SkeletonBox className="h-11 w-11 rounded-lg bg-purple-200/80 dark:bg-purple-500/20" />
                   <div className="flex-1 space-y-2">
                     <SkeletonLine className="h-3 w-20" />
                     <SkeletonLine className="h-4 w-full" />
@@ -178,7 +178,7 @@ function ContactSkeleton() {
           </div>
           <SkeletonBox className="mt-5 h-24 rounded-xl" />
           <SkeletonBox className="mt-5 h-44 rounded-xl" />
-          <SkeletonLine className="mt-5 h-12 w-full rounded-xl bg-orange-200/80 dark:bg-orange-500/20" />
+          <SkeletonLine className="mt-5 h-12 w-full rounded-xl bg-purple-200/80 dark:bg-purple-500/20" />
         </div>
       </div>
     </div>
@@ -192,7 +192,7 @@ function GallerySkeleton() {
       <div className="rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-2xl shadow-slate-200/50 dark:border-white/10 dark:bg-white/5 dark:shadow-none">
         <div className="flex min-h-[520px] items-center justify-center rounded-2xl bg-slate-100 dark:bg-neutral-900">
           <div className="relative h-80 w-64">
-            <SkeletonBox className="absolute inset-0 rounded-lg bg-orange-200/80 dark:bg-orange-500/20" />
+            <SkeletonBox className="absolute inset-0 rounded-lg bg-purple-200/80 dark:bg-purple-500/20" />
             <SkeletonBox className="absolute left-8 top-8 h-72 w-52 rotate-6 rounded-lg" />
             <SkeletonBox className="absolute left-16 top-14 h-64 w-48 rotate-12 rounded-lg" />
           </div>
@@ -235,7 +235,7 @@ export function SectionSkeleton({
   return (
     <section ref={anchorRef} id={id} aria-busy="true" className={baseClass} style={{ minHeight }}>
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-orange-500/5 blur-3xl" />
+        <div className="absolute right-0 top-0 h-[420px] w-[420px] rounded-full bg-purple-500/5 blur-3xl" />
         <div className="absolute bottom-0 left-0 h-[360px] w-[360px] rounded-full bg-cyan-500/5 blur-3xl" />
       </div>
       {variant === 'about' && <AboutSkeleton />}

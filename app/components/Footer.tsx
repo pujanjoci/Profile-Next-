@@ -67,7 +67,7 @@ export default function Footer() {
                 Pujan Joshi
               </span>
               <span className="text-white/20">/</span>
-              <span className="text-orange-400 text-xs font-mono uppercase tracking-widest">
+              <span className="text-purple-400 text-xs font-mono uppercase tracking-widest">
                 Web Designer & Developer
               </span>
             </div>
@@ -79,7 +79,7 @@ export default function Footer() {
             <div className="flex flex-col gap-1 text-xs font-mono text-neutral-400 pt-1">
               <a
                 href="mailto:contact@pujan-joshi.com.np"
-                className="text-white font-semibold hover:text-orange-400 transition-colors"
+                className="text-white font-semibold hover:text-purple-400 transition-colors"
               >
                 contact@pujan-joshi.com.np
               </a>
@@ -90,7 +90,7 @@ export default function Footer() {
                 +977 (98) 609 28 584
               </a>
               <span className="text-neutral-500">
-                Bhaktapur, Katunje — Nepal
+                Web designer from Bhaktapur.
               </span>
             </div>
 
@@ -102,7 +102,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/5 text-neutral-300 hover:border-orange-500 hover:text-orange-400 transition-colors"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-white/15 bg-white/5 text-neutral-300 hover:border-purple-500 hover:text-purple-400 transition-colors"
                 >
                   <Icon size={15} />
                 </a>
@@ -122,7 +122,7 @@ export default function Footer() {
                     href={link.href}
                     className="group inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors"
                   >
-                    <span className="h-1 w-1 rounded-full bg-orange-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <span className="h-1 w-1 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                     <span>{link.name}</span>
                   </Link>
                 </li>
@@ -145,7 +145,7 @@ export default function Footer() {
                     <span>{service.name}</span>
                     <ArrowUpRight
                       size={13}
-                      className="text-neutral-500 group-hover:text-orange-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      className="text-neutral-500 group-hover:text-purple-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </Link>
                 </li>
@@ -165,13 +165,13 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="group inline-flex items-center gap-2 px-4 py-2 border border-white/15 bg-white/5 hover:border-orange-500 text-white transition-colors cursor-pointer uppercase tracking-widest text-[11px]"
+            className="group inline-flex items-center gap-2 px-4 py-2 border border-white/15 bg-white/5 hover:border-purple-500 text-white transition-colors cursor-pointer uppercase tracking-widest text-[11px]"
             aria-label="Back to top"
           >
             <span>Return to Top</span>
             <ArrowUp
               size={13}
-              className="text-orange-400 transition-transform group-hover:-translate-y-0.5"
+              className="text-purple-400 transition-transform group-hover:-translate-y-0.5"
             />
           </button>
         </div>

@@ -13,7 +13,9 @@ import {
   ArrowUpRight,
 } from 'lucide-react'
 import Link from 'next/link'
-import { siteConfig } from '../seo'
+import { SITE_URL } from '@/lib/seo'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/schema'
 
 export default function ResumePage() {
   const skillCategories = [
@@ -167,30 +169,13 @@ export default function ResumePage() {
     },
   ]
 
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Resume',
-        item: `${siteConfig.url}/resume`,
-      },
-    ],
-  }
-
   return (
     <main className="min-h-screen editorial-surface transition-colors duration-300 print:bg-white print:text-black">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Resume', path: '/resume' },
+        ])}
       />
       <div className="print:hidden">
         <Header />
@@ -205,7 +190,7 @@ export default function ResumePage() {
                 <li>
                   <Link
                     href="/"
-                    className="hover:text-orange-500 transition-colors"
+                    className="hover:text-purple-500 transition-colors"
                   >
                     Home
                   </Link>
@@ -213,7 +198,7 @@ export default function ResumePage() {
                 <li aria-hidden="true">/</li>
                 <li
                   aria-current="page"
-                  className="text-orange-500 font-semibold"
+                  className="text-purple-500 font-semibold"
                 >
                   Curriculum Vitae
                 </li>
@@ -221,7 +206,7 @@ export default function ResumePage() {
             </nav>
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[var(--ed-text)]">
               {' '}
-              <span className="font-serif-accent italic font-normal text-orange-500">
+              <span className="font-custom font-bold text-purple-500">
                 Resume.
               </span>
             </h1>
@@ -232,14 +217,14 @@ export default function ResumePage() {
               href="/resume/Resume_Pujan-Joshi.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-mono uppercase tracking-[0.18em] text-xs font-semibold transition-colors gap-2"
+              className="inline-flex items-center justify-center px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white font-mono uppercase tracking-[0.18em] text-xs font-semibold transition-colors gap-2"
             >
               <Download size={15} />
               <span>Download Official PDF</span>
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center px-5 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors gap-1.5"
+              className="inline-flex items-center justify-center px-5 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors gap-1.5"
             >
               <span>Inquire</span>
               <ArrowUpRight size={14} />
@@ -253,11 +238,11 @@ export default function ResumePage() {
         <div className="border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] p-8 sm:p-12 md:p-16 print:border-none print:p-0 print:bg-white">
           {/* Document Header */}
           <div className="border-b-2 border-[var(--ed-border-strong)] pb-8 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 print:border-slate-400">
-            <div className="border-l-4 border-orange-500 pl-5">
+            <div className="border-l-4 border-purple-500 pl-5">
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[var(--ed-text)] uppercase print:text-black">
                 Pujan Joshi
               </h2>
-              <p className="text-xs sm:text-sm font-mono text-orange-500 mt-2 uppercase tracking-[0.2em] font-semibold print:text-orange-600">
+              <p className="text-xs sm:text-sm font-mono text-purple-500 mt-2 uppercase tracking-[0.2em] font-semibold print:text-purple-600">
                 Web Designer &amp; Full-Stack Developer
               </p>
             </div>
@@ -265,38 +250,38 @@ export default function ResumePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs font-mono text-[var(--ed-muted)] print:text-slate-900">
               <a
                 href="mailto:pujanjoci01@gmail.com"
-                className="flex items-center gap-2 hover:text-orange-500 transition-colors"
+                className="flex items-center gap-2 hover:text-purple-500 transition-colors"
               >
-                <Mail size={13} className="text-orange-500 shrink-0" />
+                <Mail size={13} className="text-purple-500 shrink-0" />
                 <span>pujanjoci01@gmail.com</span>
               </a>
               <a
                 href="tel:+9779860928584"
-                className="flex items-center gap-2 hover:text-orange-500 transition-colors"
+                className="flex items-center gap-2 hover:text-purple-500 transition-colors"
               >
-                <Phone size={13} className="text-orange-500 shrink-0" />
+                <Phone size={13} className="text-purple-500 shrink-0" />
                 <span>+977 9860928584</span>
               </a>
               <a
-                href="https://pujan-joshi.com.np"
+                href={SITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-orange-500 transition-colors"
+                className="flex items-center gap-2 hover:text-purple-500 transition-colors"
               >
-                <Globe size={13} className="text-orange-500 shrink-0" />
-                <span>pujan-joshi.com.np</span>
+                <Globe size={13} className="text-purple-500 shrink-0" />
+                <span>www.pujan-joshi.com.np</span>
               </a>
               <a
                 href="https://github.com/pujanjoci"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 hover:text-orange-500 transition-colors"
+                className="flex items-center gap-2 hover:text-purple-500 transition-colors"
               >
-                <Github size={13} className="text-orange-500 shrink-0" />
+                <Github size={13} className="text-purple-500 shrink-0" />
                 <span>github.com/pujanjoci</span>
               </a>
               <div className="flex items-center gap-2 sm:col-span-2 text-[var(--ed-text)]">
-                <MapPin size={13} className="text-orange-500 shrink-0" />
+                <MapPin size={13} className="text-purple-500 shrink-0" />
                 <span>Bhaktapur, Katunje — Nepal</span>
               </div>
             </div>
@@ -305,7 +290,7 @@ export default function ResumePage() {
           {/* 01 / Executive Summary */}
           <div className="py-8 border-b border-[var(--ed-border)] grid grid-cols-1 lg:grid-cols-12 gap-6 print:border-slate-300">
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-orange-500 font-semibold">
+              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-purple-500 font-semibold">
                 01 / Profile
               </h3>
             </div>
@@ -319,7 +304,7 @@ export default function ResumePage() {
           {/* 02 / Professional Work History */}
           <div className="py-8 border-b border-[var(--ed-border)] grid grid-cols-1 lg:grid-cols-12 gap-6 print:border-slate-300">
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-orange-500 font-semibold">
+              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-purple-500 font-semibold">
                 02 / Experience
               </h3>
             </div>
@@ -331,7 +316,7 @@ export default function ResumePage() {
                       <h4 className="font-display text-lg font-bold text-[var(--ed-text)] print:text-black">
                         {exp.role}
                       </h4>
-                      <p className="text-xs font-mono uppercase tracking-wider text-orange-500 mt-0.5 print:text-orange-600">
+                      <p className="text-xs font-mono uppercase tracking-wider text-purple-500 mt-0.5 print:text-purple-600">
                         {exp.company}{' '}
                         <span className="text-[var(--ed-muted)]">
                           · {exp.location}
@@ -359,7 +344,7 @@ export default function ResumePage() {
                                   href={part}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-orange-500 hover:underline font-medium print:text-black"
+                                  className="text-purple-500 hover:underline font-medium print:text-black"
                                 >
                                   {part}
                                 </a>
@@ -369,7 +354,7 @@ export default function ResumePage() {
                               return (
                                 <span
                                   key={pIdx}
-                                  className="text-[var(--ed-text)] font-medium italic"
+                                  className="text-[var(--ed-text)] font-medium"
                                 >
                                   {part}
                                 </span>
@@ -388,7 +373,7 @@ export default function ResumePage() {
           {/* 03 / Technical Competencies */}
           <div className="py-8 border-b border-[var(--ed-border)] grid grid-cols-1 lg:grid-cols-12 gap-6 print:border-slate-300">
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-orange-500 font-semibold">
+              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-purple-500 font-semibold">
                 03 / Capabilities
               </h3>
             </div>
@@ -416,7 +401,7 @@ export default function ResumePage() {
           {/* 04 / Selected Portfolio Works */}
           <div className="py-8 border-b border-[var(--ed-border)] grid grid-cols-1 lg:grid-cols-12 gap-6 print:border-slate-300">
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-orange-500 font-semibold">
+              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-purple-500 font-semibold">
                 04 / Selected Works
               </h3>
             </div>
@@ -430,7 +415,7 @@ export default function ResumePage() {
                     <h4 className="font-display text-base font-bold text-[var(--ed-text)] print:text-black">
                       {proj.title}
                     </h4>
-                    <p className="text-[11px] font-mono text-orange-500 mb-2 uppercase tracking-wider mt-0.5">
+                    <p className="text-[11px] font-mono text-purple-500 mb-2 uppercase tracking-wider mt-0.5">
                       {proj.role}
                     </p>
                     <p className="text-xs text-[var(--ed-muted)] leading-relaxed mb-4 print:text-slate-800">
@@ -445,7 +430,7 @@ export default function ResumePage() {
                           href={proj.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-orange-500 hover:underline"
+                          className="inline-flex items-center gap-1 font-semibold text-purple-500 hover:underline"
                         >
                           <ExternalLink size={12} />
                           <span>Live Demo</span>
@@ -483,7 +468,7 @@ export default function ResumePage() {
           {/* 05 / Education */}
           <div className="pt-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-3">
-              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-orange-500 font-semibold">
+              <h3 className="text-xs font-mono uppercase tracking-[0.22em] text-purple-500 font-semibold">
                 05 / Education
               </h3>
             </div>
@@ -501,7 +486,7 @@ export default function ResumePage() {
                       {edu.period}
                     </span>
                   </div>
-                  <p className="text-xs font-mono text-orange-500 uppercase tracking-wider">
+                  <p className="text-xs font-mono text-purple-500 uppercase tracking-wider">
                     {edu.institution}
                   </p>
                   <p className="text-xs sm:text-sm text-[var(--ed-muted)] leading-relaxed print:text-slate-800">

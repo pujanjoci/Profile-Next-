@@ -3,31 +3,13 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-poppins);
+  --font-sans: var(--font-body), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 
-  --color-orange-50: var(--color-purple-50);
-  --color-orange-100: var(--color-purple-100);
-  --color-orange-200: var(--color-purple-200);
-  --color-orange-300: var(--color-purple-300);
-  --color-orange-400: var(--color-purple-400);
-  --color-orange-500: var(--color-purple-500);
-  --color-orange-600: var(--color-purple-600);
-  --color-orange-700: var(--color-purple-700);
-  --color-orange-800: var(--color-purple-800);
-  --color-orange-900: var(--color-purple-900);
-  --color-orange-950: var(--color-purple-950);
-
-  --color-amber-50: var(--color-fuchsia-50);
-  --color-amber-100: var(--color-fuchsia-100);
-  --color-amber-200: var(--color-fuchsia-200);
-  --color-amber-300: var(--color-fuchsia-300);
-  --color-amber-400: var(--color-fuchsia-400);
-  --color-amber-500: var(--color-fuchsia-500);
-  --color-amber-600: var(--color-fuchsia-600);
-  --color-amber-700: var(--color-fuchsia-700);
-  --color-amber-800: var(--color-fuchsia-800);
-  --color-amber-900: var(--color-fuchsia-900);
-  --color-amber-950: var(--color-fuchsia-950);
+  /* Standardized 3-tier site typography scale */
+  --text-site-lg: clamp(1.75rem, 2.6vw, 2.375rem);
+  --text-site-md: 1rem;
+  --text-site-sm: 0.8125rem;
 }
 
 :root {
@@ -60,17 +42,19 @@
   --ed-border-strong: rgba(255, 255, 255, 0.18);
 }
 
-/* Editorial Typography & Surface Utilities */
+/* Clean Typography & Surface Utilities */
 .editorial-section {
   background-color: var(--ed-bg);
   color: var(--ed-text);
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-site-md);
 }
 
 .editorial-surface {
   background-color: var(--ed-surface);
   color: var(--ed-text);
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-site-md);
 }
 
 .editorial-card {
@@ -79,15 +63,39 @@
 }
 
 .font-display {
-  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
 }
 
 .font-editorial {
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
 }
 
-.font-serif-accent {
-  font-family: var(--font-instrument-serif), Georgia, serif;
+/* Custom expressive display font for highlighted phrases & pull quotes */
+.font-custom {
+  font-family: var(--font-accent), var(--font-display), system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: -0.025em;
+}
+
+/* 3 Site-Wide Font Size Utilities */
+.type-heading {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-site-lg);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.type-body {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-site-md);
+  line-height: 1.75;
+}
+
+.type-small {
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: var(--text-site-sm);
+  line-height: 1.5;
 }
 
 .editorial-container {
@@ -117,10 +125,11 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family:
-    var(--font-poppins),
+    var(--font-body),
     system-ui,
     -apple-system,
     sans-serif;
+  font-size: var(--text-site-md);
 }
 
 @keyframes glimmer {

@@ -144,7 +144,7 @@ export function EditorialSectionHeader({
         <div className="space-y-4 max-w-3xl">
           <EditorialReveal y={10}>
             <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.22em] text-[var(--ed-muted)]">
-              <span className="text-orange-500 font-semibold">{index}</span>
+              <span className="text-purple-500 font-semibold">{index}</span>
               <span className="h-px w-6 bg-[var(--ed-border-strong)]" aria-hidden="true" />
               <span>{label}</span>
             </div>
@@ -154,7 +154,7 @@ export function EditorialSectionHeader({
             <RevealText as="span">
               {title}{' '}
               {accentWord && (
-                <span className="font-serif-accent italic font-normal text-orange-500">
+                <span className="font-custom font-bold text-purple-500">
                   {accentWord}
                 </span>
               )}

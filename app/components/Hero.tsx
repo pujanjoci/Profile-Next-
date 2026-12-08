@@ -5,10 +5,17 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, Quote, FileText } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
+import { Silkscreen } from 'next/font/google'
+
+const silkscreen = Silkscreen({
+  subsets: ['latin'],
+  weight: '700',
+  display: 'swap',
+})
 
 export default function Hero() {
   // Typing effect state with pre-rendered initial value for instantaneous SSR paint
-  const roles = useMemo(() => ['Web Designer', 'Web Developer', 'Graphic Designer', 'Gamer'], [])
+  const roles = useMemo(() => ['Web Designer', 'Frontend Developer', 'UI/UX Designer'], [])
   const [displayText, setDisplayText] = useState('Web Designer')
   const [isDeleting, setIsDeleting] = useState(false)
   const [roleIndex, setRoleIndex] = useState(0)
@@ -55,8 +62,10 @@ export default function Hero() {
         </div>
 
         <h1 className="text-center tracking-tight text-neutral-900 dark:text-neutral-50 drop-shadow-sm md:drop-shadow-none">
-          <span className="block text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold leading-tight mb-1">
-            I&apos;m <span className="text-orange-500">Pujan</span>,
+          <span
+            className={`${silkscreen.className} block text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-[-0.04em] leading-tight mb-1`}
+          >
+            <span className="dark:text-purple-400/90 text-orange-500/90">Pujan</span>,
           </span>
           <span className="block text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-neutral-800 dark:text-neutral-200 bangers-regular min-h-[1.2em] leading-tight">
             {displayText}
@@ -70,19 +79,19 @@ export default function Hero() {
         <div className="relative w-full flex justify-center items-end h-full md:h-[65vh] lg:h-[75vh] xl:h-[80vh] max-h-[1020px]">
 
           {/* Background Shape Accent */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 aspect-square rounded-full bg-orange-200/90 dark:bg-orange-600/20 translate-y-1/4 blur-2xl md:blur-3xl w-[180%] sm:w-[140%] md:w-[800px] lg:w-[1000px] pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 aspect-square rounded-full bg-violet-700/35 dark:bg-orange-600/25 translate-y-1/4 blur-2xl md:blur-3xl w-[180%] sm:w-[140%] md:w-[800px] lg:w-[1000px] pointer-events-none" />
 
           {/* Profile Image & Buttons Wrapper */}
           <div className="relative z-40 flex items-end justify-center w-full h-full pointer-events-auto pb-0">
             <div className="relative aspect-[4/5] h-full md:h-[92%] lg:h-[95%] w-[128vw] xs:w-[118vw] sm:w-[540px] md:w-auto max-w-none md:max-w-[580px] lg:max-w-[700px] xl:max-w-[760px] flex-shrink-0">
               <Image
                 src="/Pujan(Profile)-hero.webp"
-                alt="Pujan Joshi portrait"
+                alt="Pujan Joshi, freelance web designer and frontend developer in Nepal"
                 fill
-                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 600px, 760px"
+                sizes="(min-width: 1024px) 40vw, 100vw"
                 quality={80}
                 className="z-20 md:z-auto object-contain object-bottom drop-shadow-2xl -translate-y-2.5 md:translate-y-0"
-                priority
+                preload
                 fetchPriority="high"
               />
 
@@ -94,14 +103,14 @@ export default function Hero() {
                 className="absolute z-10 md:hidden -top-0.5 sm:-top-2 left-1/2 -translate-x-1/2 w-56 sm:w-64 flex flex-col items-center pointer-events-none"
               >
                 <div className="relative z-20 bg-white/30 dark:bg-neutral-900/40 backdrop-blur-md px-3.5 py-2.5 rounded-xl shadow-xl border border-white/20 dark:border-white/10 transform -rotate-1 w-full">
-                  <Quote className="text-orange-500 mb-1 fill-orange-500" size={14} />
+                  <Quote className="text-purple-500 mb-1 fill-purple-500" size={14} />
                   <p className="text-[11px] xs:text-xs text-gray-700 dark:text-gray-200 leading-snug font-medium">
                     Mom, look I&apos;m on the internet!
                   </p>
                 </div>
                 {/* Dotted line coming from behind the top of the image up to the quote card */}
                 <svg
-                  className="relative z-10 text-orange-400 w-8 h-12 xs:w-9 xs:h-14 -mt-0.5 pointer-events-none"
+                  className="relative z-10 text-purple-400 w-8 h-12 xs:w-9 xs:h-14 -mt-0.5 pointer-events-none"
                   viewBox="0 0 40 56"
                   aria-hidden="true"
                 >
@@ -127,14 +136,14 @@ export default function Hero() {
                            w-48 sm:w-52 md:w-56 lg:w-64"
               >
                 <div className="bg-white/30 dark:bg-neutral-900/30 backdrop-blur-md p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl shadow-xl border border-white/20 dark:border-white/5 transform -rotate-2">
-                  <Quote className="text-orange-500 mb-1.5 sm:mb-2 md:mb-3 fill-orange-500" size={18} />
+                  <Quote className="text-purple-500 mb-1.5 sm:mb-2 md:mb-3 fill-purple-500" size={18} />
                   <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed font-medium">
                     Mom, look I&apos;m on the internet!
                   </p>
                 </div>
                 {/* Dashed arrow pointing smoothly to the jacket */}
                 <svg
-                  className="absolute -right-8 sm:-right-10 md:-right-14 top-1/2 -translate-y-1/2 text-orange-400 w-8 sm:w-10 md:w-14 h-8 sm:h-10 md:h-14 hidden sm:block pointer-events-none"
+                  className="absolute -right-8 sm:-right-10 md:-right-14 top-1/2 -translate-y-1/2 text-purple-400 w-8 sm:w-10 md:w-14 h-8 sm:h-10 md:h-14 hidden sm:block pointer-events-none"
                   viewBox="0 0 50 50"
                   aria-hidden="true"
                 >
@@ -152,7 +161,7 @@ export default function Hero() {
               <div className="absolute bottom-3 sm:bottom-4 md:bottom-6 lg:bottom-8 left-1/2 -translate-x-1/2 w-auto max-w-[95vw] p-1 bg-white/25 dark:bg-black/50 backdrop-blur-md border border-white/30 dark:border-white/10 rounded-full shadow-lg flex items-center justify-center gap-1 overflow-hidden z-50">
                 <Link
                   href="/projects"
-                  className="inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-full font-medium transition-colors gap-1 sm:gap-1.5 text-xs sm:text-sm whitespace-nowrap shadow-md shadow-orange-500/20 glimmer-btn"
+                  className="inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 bg-purple-500 hover:bg-purple-600 text-white rounded-full font-medium transition-colors gap-1 sm:gap-1.5 text-xs sm:text-sm whitespace-nowrap shadow-md shadow-purple-500/20 glimmer-btn"
                 >
                   Portfolio
                   <ArrowUpRight size={14} className="sm:w-4 sm:h-4" />
@@ -161,7 +170,7 @@ export default function Hero() {
                   href="/resume"
                   className="inline-flex items-center justify-center px-3 py-1.5 sm:px-5 sm:py-2.5 text-neutral-800 dark:text-neutral-200 hover:bg-white/20 dark:hover:bg-white/10 rounded-full font-medium transition-colors text-xs sm:text-sm whitespace-nowrap gap-1 sm:gap-1.5"
                 >
-                  <FileText size={14} className="text-orange-500 dark:text-orange-400 sm:w-4 sm:h-4" />
+                  <FileText size={14} className="text-purple-500 dark:text-purple-400 sm:w-4 sm:h-4" />
                   Resume
                 </Link>
                 <Link

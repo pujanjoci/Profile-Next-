@@ -10,7 +10,7 @@ const navItems = [
   { name: 'Home', href: '#', icon: Home, isRoute: false },
   { name: 'About', href: '#about', icon: User, isRoute: false },
   { name: 'Projects', href: '#projects', icon: FolderGit2, isRoute: false },
-  { name: 'Views', href: '#experiences', icon: Monitor, isRoute: false },
+  { name: 'Experience', href: '#experiences', icon: Monitor, isRoute: false },
   { name: 'Reviews', href: '#testimonials', icon: Quote, isRoute: false },
   { name: 'Contact', href: '#contact', icon: Mail, isRoute: false },
   { name: 'Gallery', href: '/gallery', icon: BookOpen, isRoute: true },
@@ -255,14 +255,14 @@ export default function Header() {
                     rel={item.isExternal ? "noopener noreferrer" : undefined}
                     className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold tracking-tight transition-colors flex items-center justify-center min-w-[56px] sm:min-w-[64px] lg:min-w-[72px] cursor-pointer rounded-full ${
                       isActive 
-                        ? 'text-orange-500 dark:text-orange-400 font-extrabold' 
+                        ? 'text-purple-500 dark:text-purple-400 font-extrabold' 
                         : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="activeNavBackground"
-                        className="absolute inset-0 bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/30 rounded-full -z-10 shadow-sm"
+                        className="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/30 rounded-full -z-10 shadow-sm"
                         transition={{ type: "spring", stiffness: 380, damping: 28 }}
                       />
                     )}
@@ -363,7 +363,7 @@ export default function Header() {
                       rel={item.isExternal ? "noopener noreferrer" : undefined}
                       className={`flex items-center gap-4 text-2xl font-bold transition-colors cursor-pointer ${
                         isActive
-                          ? 'text-orange-500 dark:text-orange-400 scale-105'
+                          ? 'text-purple-500 dark:text-purple-400 scale-105'
                           : 'text-slate-800 dark:text-slate-200 hover:text-slate-500'
                       }`}
                     >

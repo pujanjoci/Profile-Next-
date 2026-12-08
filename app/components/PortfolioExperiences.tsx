@@ -14,10 +14,8 @@ import {
   Play,
 } from 'lucide-react'
 import Image from 'next/image'
-import {
-  EditorialReveal,
-  EditorialSectionHeader,
-} from './editorial/EditorialMotion'
+import { SITE_URL } from '@/lib/seo'
+import { EditorialReveal } from './editorial/EditorialMotion'
 
 interface Experience {
   id: 'standard' | 'windows' | 'terminal'
@@ -186,10 +184,10 @@ export default function PortfolioExperiences({
       id: 'standard',
       index: '03',
       title: 'Modern Portfolio',
-      subtitle: 'pujan-joshi.com.np',
+      subtitle: 'www.pujan-joshi.com.np',
       description:
         'The primary editorial edition centered around typographic hierarchy, visual performance, and purposeful interactions. Tailored for creative directors, founders, and engineering teams.',
-      url: 'https://pujan-joshi.com.np',
+      url: SITE_URL,
       icon: Laptop,
       badge: 'Active Edition',
       features: [
@@ -214,13 +212,9 @@ export default function PortfolioExperiences({
       className="editorial-section relative w-full py-24 md:py-32 border-t border-[var(--ed-border)] transition-colors duration-300"
     >
       <div className="editorial-container">
-        <EditorialSectionHeader
-          index="06"
-          label="Interactive Editions"
-          title="Alternative portfolio"
-          accentWord="paradigms."
-          subtitle="Beyond this editorial edition, explore two self-contained interactive environments—a browser-based Windows 11 desktop operating system and a keyboard-driven retro command-line terminal."
-        />
+        <h2 className="type-heading text-[var(--ed-text)] mb-10 md:mb-12">
+          Portfolio Editions
+        </h2>
 
         {/* Editorial Showcase Rows */}
         <div className="space-y-12 md:space-y-16">
@@ -250,13 +244,13 @@ export default function PortfolioExperiences({
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-end justify-between p-4 sm:p-6">
                               <div className="flex items-center gap-2 text-xs font-mono text-white/90 bg-black/60 backdrop-blur-md px-3 py-1.5 border border-white/15">
-                                <Monitor size={13} className="text-orange-400" />
+                                <Monitor size={13} className="text-purple-400" />
                                 <span>window.pujan-joshi.com.np</span>
                               </div>
                               <button
                                 type="button"
                                 onClick={() => openPreview(exp.url, exp.title)}
-                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-wider font-semibold transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-wider font-semibold transition-colors cursor-pointer"
                               >
                                 <Play size={11} className="fill-current" />
                                 <span>Boot Sandbox</span>
@@ -312,7 +306,7 @@ export default function PortfolioExperiences({
                         {exp.id === 'standard' && (
                           <div className="relative w-full h-full bg-[var(--ed-bg)] p-6 sm:p-8 flex flex-col justify-between border-inner">
                             <div className="flex items-center justify-between border-b border-[var(--ed-border)] pb-4">
-                              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-orange-500 font-semibold">
+                              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-500 font-semibold">
                                 EDITION 03 / MODERN PORTFOLIO
                               </span>
                               <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-500">
@@ -322,10 +316,10 @@ export default function PortfolioExperiences({
                             </div>
 
                             <div className="my-auto py-4 space-y-3">
-                              <p className="font-serif-accent italic text-2xl sm:text-3xl md:text-4xl text-[var(--ed-text)] leading-tight">
+                              <p className="font-custom text-[length:var(--text-site-lg)] font-bold text-[var(--ed-text)] leading-[1.15]">
                                 Typography, grid architecture &amp; purposeful motion.
                               </p>
-                              <p className="text-xs sm:text-sm font-mono text-[var(--ed-muted)]">
+                              <p className="type-small font-mono text-[var(--ed-muted)]">
                                 Designed for seamless reading across desktop, tablet, and mobile viewports.
                               </p>
                             </div>
@@ -350,14 +344,14 @@ export default function PortfolioExperiences({
                         <span className="text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
                           EXPERIENCE / {exp.index}
                         </span>
-                        <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest border border-orange-500/30 bg-orange-500/10 text-orange-500 font-semibold">
+                        <span className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-widest border border-purple-500/30 bg-purple-500/10 text-purple-500 font-semibold">
                           {exp.badge}
                         </span>
                       </div>
 
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-3">
-                          <Icon className="w-5 h-5 text-orange-500 shrink-0" />
+                          <Icon className="w-5 h-5 text-purple-500 shrink-0" />
                           <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
                             {exp.title}
                           </h3>
@@ -378,7 +372,7 @@ export default function PortfolioExperiences({
                             key={feat}
                             className="flex items-center gap-2 text-xs font-mono text-[var(--ed-text)] bg-[var(--ed-bg)] border border-[var(--ed-border)] px-3 py-2"
                           >
-                            <span className="h-1.5 w-1.5 rounded-full bg-orange-500 shrink-0" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
                             <span className="truncate">{feat}</span>
                           </div>
                         ))}
@@ -397,7 +391,7 @@ export default function PortfolioExperiences({
                               href={exp.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group/btn inline-flex items-center gap-2 px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.16em] font-semibold transition-colors"
+                              className="group/btn inline-flex items-center gap-2 px-5 py-3 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.16em] font-semibold transition-colors"
                               title={`Launch live experience: ${exp.title}`}
                             >
                               <span>Launch Live Experience</span>
@@ -410,7 +404,7 @@ export default function PortfolioExperiences({
                             <button
                               type="button"
                               onClick={() => openPreview(exp.url, exp.title)}
-                              className="inline-flex items-center gap-2 px-5 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-2 px-5 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
                             >
                               <span>Interactive Preview</span>
                             </button>
@@ -485,7 +479,7 @@ export default function PortfolioExperiences({
               <div className="flex-1 relative bg-black">
                 {iframeLoading && (
                   <div className="absolute inset-0 z-30 bg-neutral-950 flex flex-col items-center justify-center gap-4 text-center">
-                    <Loader2 className="w-10 h-10 text-orange-500 animate-spin" />
+                    <Loader2 className="w-10 h-10 text-purple-500 animate-spin" />
                     <div className="space-y-1.5">
                       <p className="text-sm font-bold text-white font-mono uppercase tracking-wider">
                         Booting Portfolio Experience...

@@ -70,7 +70,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
       icon: Mail,
       href: 'mailto:contact@pujan-joshi.com.np',
       label: 'Email',
-      hoverColor: 'hover:text-orange-400 hover:border-orange-500/30 hover:bg-orange-500/10',
+      hoverColor: 'hover:text-purple-400 hover:border-purple-500/30 hover:bg-purple-500/10',
     },
   ]
 
@@ -137,7 +137,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
           className="pointer-events-none absolute inset-0 overflow-hidden select-none" 
           aria-hidden
         >
-          <div className="absolute -bottom-36 left-1/2 -translate-x-1/2 w-[800px] h-[350px] rounded-full bg-gradient-to-t from-orange-500/15 via-purple-600/10 to-transparent blur-[110px] opacity-60" />
+          <div className="absolute -bottom-36 left-1/2 -translate-x-1/2 w-[800px] h-[350px] rounded-full bg-gradient-to-t from-purple-500/15 via-purple-600/10 to-transparent blur-[110px] opacity-60" />
           <div className="absolute top-1/4 left-10 w-[280px] h-[280px] rounded-full bg-blue-600/10 blur-[80px] opacity-30" />
         </div>
 
@@ -151,7 +151,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
             {/* Brand Header & Location */}
             <div className="md:col-span-5 flex flex-col gap-4">
               <div className="flex items-center gap-3">
-                <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400 tracking-tight">
+                <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400 tracking-tight">
                   Pujan Joshi
                 </span>
                 <span className="text-white/20 text-xl font-light">/</span>
@@ -167,7 +167,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
               {/* Location Badges */}
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <div className="flex items-center gap-2 text-xs font-mono text-slate-400 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5">
-                  <MapPin size={13} className="text-orange-400" />
+                  <MapPin size={13} className="text-purple-400" />
                   <span>Bhaktapur, Nepal</span>
                 </div>
 
@@ -180,7 +180,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
 
             {/* Quick Navigation Column */}
             <div className="md:col-span-3 flex flex-col gap-3">
-              <h4 className="text-xs font-mono uppercase tracking-widest text-orange-400 font-semibold">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-purple-400 font-semibold">
                 Navigation
               </h4>
               <ul className="grid grid-cols-2 md:grid-cols-1 gap-2">
@@ -190,7 +190,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
                       href={link.href}
                       className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 hover:text-white transition-colors duration-200"
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-purple-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                       <span>{link.name}</span>
                     </Link>
                   </li>
@@ -200,7 +200,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
 
             {/* Services & Tech Column */}
             <div className="md:col-span-4 flex flex-col gap-3">
-              <h4 className="text-xs font-mono uppercase tracking-widest text-orange-400 font-semibold">
+              <h4 className="text-xs font-mono uppercase tracking-widest text-purple-400 font-semibold">
                 Services & Tech
               </h4>
               <ul className="flex flex-col gap-2 mb-3">
@@ -211,7 +211,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
                       className="group inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-400 hover:text-white transition-colors duration-200"
                     >
                       <span>{service.name}</span>
-                      <ArrowUpRight size={13} className="text-slate-500 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight size={13} className="text-slate-500 group-hover:text-purple-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </Link>
                   </li>
                 ))}
@@ -265,7 +265,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
             <span className="text-white/20">•</span>
             <div className="flex items-center gap-1 text-slate-400">
               <span>Built with</span>
-              <Heart size={11} className="text-orange-500 fill-orange-500 animate-pulse" />
+              <Heart size={11} className="text-purple-500 fill-purple-500 animate-pulse" />
             </div>
           </div>
 
@@ -276,7 +276,7 @@ export default function FooterReveal({ children, config }: FooterRevealProps) {
             aria-label="Back to top"
           >
             <span>Back to Top</span>
-            <ArrowUp size={14} className="text-orange-400 group-hover:-translate-y-0.5 transition-transform" />
+            <ArrowUp size={14} className="text-purple-400 group-hover:-translate-y-0.5 transition-transform" />
           </button>
         </div>
 

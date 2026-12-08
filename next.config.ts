@@ -12,6 +12,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'pujan-joshi.com.np',
+          },
+        ],
+        destination: 'https://www.pujan-joshi.com.np/:path*',
+        statusCode: 301,
+      },
+      {
         source: '/example',
         destination: '/',
         permanent: true,

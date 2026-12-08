@@ -17,7 +17,6 @@ import {
 } from 'lucide-react'
 import {
   EditorialReveal,
-  EditorialSectionHeader,
   MagneticWrapper,
 } from './editorial/EditorialMotion'
 
@@ -70,7 +69,7 @@ const contactInfo = [
   {
     icon: MapPin,
     label: 'Base of Operations',
-    value: 'Bhaktapur, Katunje - Nepal',
+    value: 'Bhaktapur, Nepal',
     href: 'https://maps.google.com/?q=Bhaktapur,Katunje,Nepal',
   },
 ]
@@ -123,7 +122,7 @@ function Field({
     text-[var(--ed-text)] placeholder:text-[var(--ed-subtle)] text-sm
     outline-none transition-colors duration-200 resize-none
     ${focused
-      ? 'border-orange-500 bg-[var(--ed-bg)]'
+      ? 'border-purple-500 bg-[var(--ed-bg)]'
       : 'border-[var(--ed-border-strong)]'
     }
     ${error ? '!border-red-500 !bg-red-500/5' : ''}
@@ -135,7 +134,7 @@ function Field({
         htmlFor={id}
         className="text-[11px] font-mono uppercase tracking-[0.18em] text-[var(--ed-muted)]"
       >
-        {label} <span className="text-orange-500">*</span>
+        {label} <span className="text-purple-500">*</span>
       </label>
       {multiline ? (
         <textarea
@@ -186,6 +185,7 @@ export default function ContactSection({
   id?: string
   headingLevel?: 'h1' | 'h2'
 }) {
+  const HeadingTag = headingLevel
   const [fields, setFields] = useState<FormFields>({
     name: '',
     email: '',
@@ -246,20 +246,9 @@ export default function ContactSection({
       className="editorial-section relative w-full py-24 md:py-32 border-t border-[var(--ed-border)] transition-colors duration-300"
     >
       <div className="editorial-container">
-        <EditorialSectionHeader
-          index="08"
-          label="Initiate Dialogue"
-          title="Build something"
-          accentWord="Exiciting and Expressive"
-          subtitle="Available for freelance web development, UI/UX design systems, e-commerce engineering, and long-term technical partnerships."
-          headingLevel={headingLevel}
-          rightContent={
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 border border-emerald-500/30 bg-emerald-500/10 text-xs font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-              <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Available for New Commissions</span>
-            </div>
-          }
-        />
+        <HeadingTag className="type-heading text-[var(--ed-text)] mb-10 md:mb-12">
+          Contact
+        </HeadingTag>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column (5 Cols): Prominent Direct Contact Channels & Social Ledger */}
@@ -270,12 +259,12 @@ export default function ContactSection({
               </span>
               <a
                 href="mailto:contact@pujan-joshi.com.np"
-                className="group inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-[var(--ed-text)] hover:text-orange-500 transition-colors break-all"
+                className="group inline-flex items-center gap-2 font-display text-xl sm:text-2xl font-bold text-[var(--ed-text)] hover:text-purple-500 transition-colors break-all"
               >
                 <span>contact@pujan-joshi.com.np</span>
                 <ArrowUpRight
                   size={20}
-                  className="text-orange-500 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="text-purple-500 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </a>
               <p className="text-sm text-[var(--ed-muted)] leading-relaxed">
@@ -295,21 +284,21 @@ export default function ContactSection({
                     className="group py-5 flex items-center justify-between gap-4 transition-colors hover:bg-[var(--ed-surface)] px-2 -mx-2"
                   >
                     <div className="flex items-center gap-4">
-                      <span className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border)] bg-[var(--ed-surface)] text-orange-500 shrink-0">
+                      <span className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border)] bg-[var(--ed-surface)] text-purple-500 shrink-0">
                         <Icon size={16} />
                       </span>
                       <div>
                         <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
                           {label}
                         </p>
-                        <p className="font-display text-sm sm:text-base font-bold text-[var(--ed-text)] group-hover:text-orange-500 transition-colors mt-0.5">
+                        <p className="font-display text-sm sm:text-base font-bold text-[var(--ed-text)] group-hover:text-purple-500 transition-colors mt-0.5">
                           {value}
                         </p>
                       </div>
                     </div>
                     <ArrowUpRight
                       size={15}
-                      className="text-[var(--ed-subtle)] group-hover:text-orange-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
+                      className="text-[var(--ed-subtle)] group-hover:text-purple-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
                     />
                   </a>
                 ))}
@@ -328,16 +317,16 @@ export default function ContactSection({
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group p-4 border border-[var(--ed-border)] bg-[var(--ed-surface)] hover:border-orange-500 transition-colors flex flex-col justify-between gap-3"
+                    className="group p-4 border border-[var(--ed-border)] bg-[var(--ed-surface)] hover:border-purple-500 transition-colors flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-center justify-between">
                       <Icon
                         size={16}
-                        className="text-[var(--ed-text)] group-hover:text-orange-500 transition-colors"
+                        className="text-[var(--ed-text)] group-hover:text-purple-500 transition-colors"
                       />
                       <ArrowUpRight
                         size={13}
-                        className="text-[var(--ed-subtle)] group-hover:text-orange-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="text-[var(--ed-subtle)] group-hover:text-purple-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       />
                     </div>
                     <div>
@@ -380,7 +369,7 @@ export default function ContactSection({
                       <button
                         type="button"
                         onClick={resetForm}
-                        className="mt-2 px-6 py-3 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+                        className="mt-2 px-6 py-3 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
                       >
                         Send Another Inquiry
                       </button>
@@ -406,7 +395,7 @@ export default function ContactSection({
                       <button
                         type="button"
                         onClick={resetForm}
-                        className="mt-2 px-6 py-3 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+                        className="mt-2 px-6 py-3 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
                       >
                         Try Again
                       </button>
@@ -421,7 +410,7 @@ export default function ContactSection({
                     >
                       <div className="flex items-center justify-between border-b border-[var(--ed-border)] pb-4 mb-2">
                         <div>
-                          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-orange-500 block">
+                          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-purple-500 block">
                             INQUIRY BRIEF
                           </span>
                           <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ed-text)] mt-0.5">
@@ -437,7 +426,7 @@ export default function ContactSection({
                         <Field
                           id="name"
                           label="Your Name"
-                          placeholder="Jane Doe"
+                          placeholder="Pujan Joshi"
                           value={fields.name}
                           onChange={set('name')}
                           error={errors.name}
@@ -446,7 +435,7 @@ export default function ContactSection({
                           id="email"
                           label="Email Address"
                           type="email"
-                          placeholder="jane@company.com"
+                          placeholder="info@pujan-joshi.com.np"
                           value={fields.email}
                           onChange={set('email')}
                           error={errors.email}
@@ -456,7 +445,7 @@ export default function ContactSection({
                       <Field
                         id="subject"
                         label="Subject / Project Scope"
-                        placeholder="Web Application, UI/UX Redesign, or Consultation"
+                        placeholder="Title of the message"
                         value={fields.subject}
                         onChange={set('subject')}
                         error={errors.subject}
@@ -465,7 +454,7 @@ export default function ContactSection({
                       <Field
                         id="message"
                         label="Project Details & Timeline"
-                        placeholder="Tell me about your goals, timeline, and what we can build together..."
+                        placeholder="Message for ME, Really..."
                         value={fields.message}
                         onChange={set('message')}
                         error={errors.message}
@@ -474,15 +463,11 @@ export default function ContactSection({
                       />
 
                       <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p className="text-xs font-mono text-[var(--ed-muted)]">
-                          Direct encrypted dispatch via Formspree.
-                        </p>
-
                         <MagneticWrapper>
                           <button
                             type="submit"
                             disabled={formState === 'loading'}
-                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-mono text-xs uppercase tracking-[0.18em] font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-purple-500 hover:bg-purple-600 text-white font-mono text-xs uppercase tracking-[0.18em] font-semibold transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                           >
                             {formState === 'loading' ? (
                               <>
@@ -492,7 +477,7 @@ export default function ContactSection({
                             ) : (
                               <>
                                 <Send size={14} />
-                                <span>Dispatch Message</span>
+                                <span>Send</span>
                               </>
                             )}
                           </button>

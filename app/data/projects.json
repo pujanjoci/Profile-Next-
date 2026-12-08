@@ -271,7 +271,7 @@
     "liveUrl": "https://pujanjoci.github.io/clother-site/",
     "repoUrl": "https://github.com/pujanjoci/clother-site",
     "image": "/projects/clother.webp",
-    "color": "from-amber-500 to-orange-400",
+    "color": "from-amber-500 to-purple-400",
     "glowColor": "#f59e0b",
     "category": "Web Apps",
     "updatedAt": "2026-07-30"
@@ -370,10 +370,10 @@
       "JavaScript",
       "Portfolio"
     ],
-    "liveUrl": "https://pujan-joshi.com.np/",
+    "liveUrl": "https://terminal.pujan-joshi.com.np",
     "repoUrl": "https://github.com/pujanjoci/Resume",
     "image": "/projects/portfolio.webp",
-    "color": "from-orange-600 to-amber-500",
+    "color": "from-purple-600 to-amber-500",
     "glowColor": "#ea580c",
     "category": "UI/UX",
     "updatedAt": "2026-07-30"
@@ -391,7 +391,7 @@
     "liveUrl": "https://archiodesigns.vercel.app/",
     "repoUrl": "https://github.com/pujanjoci/archiodesigns",
     "image": "/projects/archiodesigns.webp",
-    "color": "from-amber-600 to-orange-500",
+    "color": "from-amber-600 to-purple-500",
     "glowColor": "#d97706",
     "category": "Company Websites",
     "updatedAt": "2026-07-30"

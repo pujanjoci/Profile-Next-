@@ -13,7 +13,7 @@ export default function NotFound() {
       </head>
 
       <div className="relative z-10 max-w-xl w-full px-6 py-16 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] flex flex-col items-center text-center mx-4">
-        <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-orange-500 mb-3">
+        <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-purple-500 mb-3">
           ERROR 404 / DOCUMENT NOT FOUND
         </span>
 
@@ -30,7 +30,7 @@ export default function NotFound() {
 
         <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight mt-4 text-[var(--ed-text)]">
           Page Not{' '}
-          <span className="font-serif-accent italic font-normal text-orange-500">
+          <span className="font-custom font-bold text-purple-500">
             Located.
           </span>
         </h1>
@@ -42,14 +42,14 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 w-full mt-8 justify-center items-center">
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto text-xs font-mono uppercase tracking-[0.16em] font-semibold text-white bg-orange-500 hover:bg-orange-600 transition-colors cursor-pointer"
+            className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto text-xs font-mono uppercase tracking-[0.16em] font-semibold text-white bg-purple-500 hover:bg-purple-600 transition-colors cursor-pointer"
           >
             <Home className="w-3.5 h-3.5" />
             <span>Homepage</span>
           </Link>
           <Link
             href="/projects"
-            className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto text-xs font-mono uppercase tracking-[0.16em] font-semibold border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
+            className="flex items-center justify-center gap-2 px-5 py-3 w-full sm:w-auto text-xs font-mono uppercase tracking-[0.16em] font-semibold border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
           >
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>Project Archive</span>

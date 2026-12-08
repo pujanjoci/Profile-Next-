@@ -162,7 +162,7 @@ export default function AppleWalletStack({ testimonials }: AppleWalletStackProps
                   : undefined
               }
               className={`absolute w-[94%] sm:w-[460px] rounded-3xl p-5 sm:p-7 overflow-hidden cursor-pointer bg-gradient-to-br ${themeClass} border shadow-2xl transition-shadow duration-300 group select-none ${
-                isTop ? 'shadow-orange-500/30 ring-1 ring-white/30' : 'hover:brightness-110'
+                isTop ? 'shadow-purple-500/30 ring-1 ring-white/30' : 'hover:brightness-110'
               }`}
             >
               {/* Brushed Metallic Texture Overlay */}
@@ -190,7 +190,7 @@ export default function AppleWalletStack({ testimonials }: AppleWalletStackProps
                   </div>
 
                   {/* Quote text */}
-                  <p className="text-xs sm:text-sm text-slate-100 italic leading-relaxed font-normal">
+                  <p className="type-small text-slate-100 leading-relaxed font-normal">
                     &ldquo;{t.text}&rdquo;
                   </p>
                 </div>
@@ -218,7 +218,7 @@ export default function AppleWalletStack({ testimonials }: AppleWalletStackProps
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white transition-colors shadow-xs shrink-0"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-purple-500 hover:bg-purple-600 text-white transition-colors shadow-xs shrink-0"
                 >
                   <span>Visit</span>
                   <ExternalLink className="w-3.5 h-3.5" />

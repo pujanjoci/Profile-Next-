@@ -11,10 +11,7 @@ import {
   Quote,
 } from 'lucide-react'
 import { testimonials } from '../data/testimonials'
-import {
-  EditorialReveal,
-  EditorialSectionHeader,
-} from './editorial/EditorialMotion'
+import { EditorialReveal } from './editorial/EditorialMotion'
 
 export interface TestimonialsProps {
   id?: string
@@ -43,39 +40,36 @@ export default function Testimonials({
       className="editorial-surface relative w-full py-24 md:py-32 border-t border-[var(--ed-border)] transition-colors duration-300"
     >
       <div className="editorial-container">
-        <EditorialSectionHeader
-          index="07"
-          label="Client Endorsements"
-          title="Words from partners &"
-          accentWord="collaborators."
-          subtitle="Verified feedback from corporate partners, consulting firms, and individual clients across Nepal and international engagements."
-          rightContent={
-            <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-[var(--ed-muted)] mr-2">
-                <strong className="text-[var(--ed-text)]">
-                  {String(activeIndex + 1).padStart(2, '0')}
-                </strong>{' '}
-                / {String(testimonials.length).padStart(2, '0')}
-              </span>
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous testimonial"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
-              >
-                <ArrowLeft size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next testimonial"
-                className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors cursor-pointer"
-              >
-                <ArrowRight size={16} />
-              </button>
-            </div>
-          }
-        />
+        <div className="flex items-center justify-between gap-4 mb-10 md:mb-12">
+          <h2 className="type-heading text-[var(--ed-text)]">
+            Testimonials
+          </h2>
+
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-mono text-[var(--ed-muted)] mr-2">
+              <strong className="text-[var(--ed-text)]">
+                {String(activeIndex + 1).padStart(2, '0')}
+              </strong>{' '}
+              / {String(testimonials.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={handlePrev}
+              aria-label="Previous testimonial"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
+            >
+              <ArrowLeft size={16} />
+            </button>
+            <button
+              type="button"
+              onClick={handleNext}
+              aria-label="Next testimonial"
+              className="inline-flex h-10 w-10 items-center justify-center border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors cursor-pointer"
+            >
+              <ArrowRight size={16} />
+            </button>
+          </div>
+        </div>
 
         {/* Asymmetric 12-Column Editorial Quotation + Client Ledger */}
         <EditorialReveal>
@@ -86,7 +80,7 @@ export default function Testimonials({
                 <span>
                   ENDORSEMENT NO. {String(activeIndex + 1).padStart(2, '0')}
                 </span>
-                <Quote size={20} className="text-orange-500" />
+                <Quote size={20} className="text-purple-500" />
               </div>
 
               <AnimatePresence mode="wait">
@@ -98,7 +92,7 @@ export default function Testimonials({
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="my-auto space-y-8"
                 >
-                  <blockquote className="font-serif-accent italic text-2xl sm:text-3xl md:text-[34px] text-[var(--ed-text)] leading-[1.35] tracking-[-0.01em]">
+                  <blockquote className="font-custom text-[length:var(--text-site-lg)] font-semibold text-[var(--ed-text)] leading-[1.3]">
                     &ldquo;{current.text}&rdquo;
                   </blockquote>
 
@@ -119,7 +113,7 @@ export default function Testimonials({
                           {current.name}
                         </h3>
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-[var(--ed-muted)] mt-0.5">
-                          <span className="text-orange-500 font-semibold">
+                          <span className="text-purple-500 font-semibold">
                             {current.role || 'Client'}
                           </span>
                           <span>·</span>
@@ -136,7 +130,7 @@ export default function Testimonials({
                         href={current.portfolioUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors self-start sm:self-auto"
+                        className="group inline-flex items-center gap-2 px-4 py-2.5 border border-[var(--ed-border-strong)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors self-start sm:self-auto"
                       >
                         <span>Inspect Live Project</span>
                         <ArrowUpRight
@@ -167,7 +161,7 @@ export default function Testimonials({
                       onClick={() => setActiveIndex(idx)}
                       className={`w-full px-6 py-4 text-left flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                         isSelected
-                          ? 'bg-[var(--ed-bg)] border-l-2 border-l-orange-500'
+                          ? 'bg-[var(--ed-bg)] border-l-2 border-l-purple-500'
                           : 'hover:bg-[var(--ed-bg)]/60'
                       }`}
                     >
@@ -175,7 +169,7 @@ export default function Testimonials({
                         <span
                           className={`text-xs font-mono ${
                             isSelected
-                              ? 'text-orange-500 font-bold'
+                              ? 'text-purple-500 font-bold'
                               : 'text-[var(--ed-subtle)]'
                           }`}
                         >
@@ -194,7 +188,7 @@ export default function Testimonials({
                           <p
                             className={`font-display text-sm font-bold truncate ${
                               isSelected
-                                ? 'text-orange-500'
+                                ? 'text-purple-500'
                                 : 'text-[var(--ed-text)]'
                             }`}
                           >
@@ -210,7 +204,7 @@ export default function Testimonials({
                         size={14}
                         className={`shrink-0 transition-transform ${
                           isSelected
-                            ? 'text-orange-500 translate-x-0.5'
+                            ? 'text-purple-500 translate-x-0.5'
                             : 'text-[var(--ed-subtle)]'
                         }`}
                       />

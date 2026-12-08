@@ -1,6 +1,6 @@
 'use client'
 
-import { EditorialReveal, EditorialSectionHeader } from './editorial/EditorialMotion'
+import { EditorialReveal } from './editorial/EditorialMotion'
 
 interface SkillItem {
   name: string
@@ -17,7 +17,7 @@ interface SkillCategory {
 const SKILL_GROUPS: SkillCategory[] = [
   {
     index: '01',
-    title: 'Frontend Development',
+    title: 'Frontend Developer Skills',
     subtitle: 'Component architecture, state orchestration & responsive rendering',
     items: [
       { name: 'Next.js (App Router)', detail: 'SSR, SSG, Server Actions & routing' },
@@ -72,13 +72,9 @@ export default function SkillsSection({ id = 'skills' }: { id?: string }) {
       className="editorial-section relative w-full py-24 md:py-32 border-t border-[var(--ed-border)] transition-colors duration-300"
     >
       <div className="editorial-container">
-        <EditorialSectionHeader
-          index="04"
-          label="Capabilities & Specification"
-          title="Technical stack &"
-          accentWord="disciplines."
-          subtitle="Organized by functional domain—combining modern frontend engineering, backend data pipelines, and visual design tools."
-        />
+        <h2 className="type-heading text-[var(--ed-text)] mb-10 md:mb-12">
+          Skills
+        </h2>
 
         <div className="divide-y divide-[var(--ed-border)] border-t border-b border-[var(--ed-border)]">
           {SKILL_GROUPS.map((group, groupIdx) => (
@@ -86,9 +82,9 @@ export default function SkillsSection({ id = 'skills' }: { id?: string }) {
               <div className="py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 {/* Group Title Column (4 Cols) */}
                 <div className="lg:col-span-4 space-y-2">
-                  <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-orange-500">
+                  <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.2em] text-purple-500">
                     <span>/{group.index}</span>
-                    <span className="h-px w-5 bg-orange-500/40" aria-hidden="true" />
+                    <span className="h-px w-5 bg-purple-500/40" aria-hidden="true" />
                     <span>Domain</span>
                   </div>
                   <h3 className="font-display text-2xl font-bold text-[var(--ed-text)] tracking-tight">
@@ -107,11 +103,11 @@ export default function SkillsSection({ id = 'skills' }: { id?: string }) {
                       className="group bg-[var(--ed-bg)] hover:bg-[var(--ed-surface)] p-4 sm:p-5 transition-colors duration-200 flex flex-col justify-between gap-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-display font-bold text-sm sm:text-base text-[var(--ed-text)] group-hover:text-orange-500 transition-colors">
+                        <span className="font-display font-bold text-sm sm:text-base text-[var(--ed-text)] group-hover:text-purple-500 transition-colors">
                           {skill.name}
                         </span>
                         <span
-                          className="h-1.5 w-1.5 rounded-full bg-[var(--ed-border-strong)] group-hover:bg-orange-500 transition-colors shrink-0"
+                          className="h-1.5 w-1.5 rounded-full bg-[var(--ed-border-strong)] group-hover:bg-purple-500 transition-colors shrink-0"
                           aria-hidden="true"
                         />
                       </div>

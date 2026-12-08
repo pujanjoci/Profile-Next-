@@ -6,48 +6,17 @@ import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Link from 'next/link'
 import { ArrowUpRight, FileText } from 'lucide-react'
-import { siteConfig } from '../seo'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/schema'
 
 export default function AboutPage() {
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'AboutPage',
-        '@id': `${siteConfig.url}/about#aboutpage`,
-        url: `${siteConfig.url}/about`,
-        name: 'About Pujan Joshi - Web Designer & Developer',
-        description:
-          'Learn about Pujan Joshi, his full-stack development experience, design skills, tools, and philosophy.',
-        mainEntity: {
-          '@id': `${siteConfig.url}/#person`,
-        },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: siteConfig.url,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'About',
-            item: `${siteConfig.url}/about`,
-          },
-        ],
-      },
-    ],
-  }
-
   return (
     <main className="min-h-screen editorial-section transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ])}
       />
       <Header />
 
@@ -56,12 +25,12 @@ export default function AboutPage() {
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
             <li>
-              <Link href="/" className="hover:text-orange-500 transition-colors">
+              <Link href="/" className="hover:text-purple-500 transition-colors">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-orange-500 font-semibold">
+            <li aria-current="page" className="text-purple-500 font-semibold">
               About
             </li>
           </ol>
@@ -69,8 +38,8 @@ export default function AboutPage() {
       </div>
 
       <About
-        name="Pujan"
-        bio="I am a developer and designer based in Nepal, focused on crafting polished, performant web applications and high-fidelity user experiences. With a background that bridges front-end architecture and visual design, I build interfaces that are clean, responsive, and intuitive."
+        name="Pujan Joshi"
+        bio="I'm a freelance web designer and frontend developer based in Bhaktapur, Nepal, building fast, thoughtful websites and web apps with Next.js, React, TypeScript, and Tailwind CSS."
         skills={[
           'React',
           'Next.js',
@@ -95,7 +64,7 @@ export default function AboutPage() {
       <section className="editorial-surface py-20 border-t border-[var(--ed-border)]">
         <div className="editorial-container flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-orange-500 block">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-purple-500 block">
               NEXT STEP
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
@@ -105,14 +74,14 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href="/resume"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono uppercase tracking-[0.18em] font-semibold hover:bg-orange-500 dark:hover:bg-orange-500 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono uppercase tracking-[0.18em] font-semibold hover:bg-purple-500 dark:hover:bg-purple-500 dark:hover:text-white transition-colors"
             >
               <FileText size={14} />
               <span>View Resume</span>
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
             >
               <span>Browse 23 Projects</span>
               <ArrowUpRight size={14} />

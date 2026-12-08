@@ -4,11 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight, Plus, Minus } from 'lucide-react'
 import Link from 'next/link'
-import {
-  EditorialReveal,
-  EditorialSectionHeader,
-  MagneticWrapper,
-} from './editorial/EditorialMotion'
+import { EditorialReveal } from './editorial/EditorialMotion'
 
 export interface ServicesProps {
   id?: string
@@ -17,7 +13,7 @@ export interface ServicesProps {
 const SERVICES = [
   {
     number: '01',
-    title: 'UI/UX & Web Design',
+    title: 'UI/UX Designer & Web Design',
     summary:
       'Crafting editorial user interfaces, high-fidelity mockups, and structured design systems in Figma.',
     details:
@@ -98,27 +94,9 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
       className="editorial-surface relative w-full py-24 md:py-32 border-t border-[var(--ed-border)] transition-colors duration-300"
     >
       <div className="editorial-container">
-        <EditorialSectionHeader
-          index="05"
-          label="What I Offer"
-          title="Professional"
-          accentWord="services."
-          subtitle="High-fidelity digital interfaces and full-stack web systems tailored for ambitious brands, startups, and corporate partners."
-          rightContent={
-            <MagneticWrapper>
-              <Link
-                href="/services"
-                className="group inline-flex items-center gap-2 px-5 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
-              >
-                <span>Detailed Service Specifications</span>
-                <ArrowUpRight
-                  size={14}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
-            </MagneticWrapper>
-          }
-        />
+        <h2 className="type-heading text-[var(--ed-text)] mb-10 md:mb-12">
+          Services
+        </h2>
 
         {/* Numbered Editorial Accordion List */}
         <div className="divide-y divide-[var(--ed-border)] border-t border-b border-[var(--ed-border)]">
@@ -137,15 +115,15 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
                   >
                     {/* Service Number */}
                     <div className="md:col-span-2 flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-orange-500">
+                      <span className="font-mono text-sm font-bold text-purple-500">
                         /{service.number}
                       </span>
-                      <span className="h-px w-6 bg-[var(--ed-border-strong)] group-hover:w-10 group-hover:bg-orange-500 transition-all duration-300" />
+                      <span className="h-px w-6 bg-[var(--ed-border-strong)] group-hover:w-10 group-hover:bg-purple-500 transition-all duration-300" />
                     </div>
 
                     {/* Service Title */}
                     <div className="md:col-span-4">
-                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] group-hover:text-orange-500 transition-colors tracking-tight">
+                      <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] group-hover:text-purple-500 transition-colors tracking-tight">
                         {service.title}
                       </h3>
                     </div>
@@ -162,8 +140,8 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
                       <span
                         className={`inline-flex h-9 w-9 items-center justify-center border transition-colors duration-200 ${
                           isExpanded
-                            ? 'border-orange-500 bg-orange-500 text-white'
-                            : 'border-[var(--ed-border-strong)] text-[var(--ed-text)] group-hover:border-orange-500 group-hover:text-orange-500'
+                            ? 'border-purple-500 bg-purple-500 text-white'
+                            : 'border-[var(--ed-border-strong)] text-[var(--ed-text)] group-hover:border-purple-500 group-hover:text-purple-500'
                         }`}
                       >
                         {isExpanded ? <Minus size={15} /> : <Plus size={15} />}
@@ -195,14 +173,14 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
                             <div className="pt-2 flex flex-wrap items-center gap-5 text-xs font-mono uppercase tracking-wider">
                               <Link
                                 href={service.anchor}
-                                className="inline-flex items-center gap-1.5 font-semibold text-orange-500 hover:underline"
+                                className="inline-flex items-center gap-1.5 font-semibold text-purple-500 hover:underline"
                               >
                                 <span>Service Specification</span>
                                 <ArrowUpRight size={13} />
                               </Link>
                               <Link
                                 href={`/projects/${service.caseStudySlug}`}
-                                className="inline-flex items-center gap-1.5 text-[var(--ed-text)] hover:text-orange-500 transition-colors"
+                                className="inline-flex items-center gap-1.5 text-[var(--ed-text)] hover:text-purple-500 transition-colors"
                               >
                                 <span>{service.caseStudyLabel}</span>
                                 <ArrowUpRight size={13} />
@@ -221,7 +199,7 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
                                   key={item}
                                   className="p-3.5 border border-[var(--ed-border)] bg-[var(--ed-bg)] flex items-start gap-3 text-xs sm:text-sm text-[var(--ed-text)]"
                                 >
-                                  <span className="font-mono text-[11px] text-orange-500 font-bold mt-0.5">
+                                  <span className="font-mono text-[11px] text-purple-500 font-bold mt-0.5">
                                     0{i + 1}
                                   </span>
                                   <span>{item}</span>
@@ -253,7 +231,7 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
             <div className="flex flex-wrap items-center gap-4 shrink-0">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
               >
                 <span>Commission a Project</span>
                 <ArrowUpRight
@@ -263,7 +241,7 @@ export default function ServicesSection({ id = 'services' }: ServicesProps) {
               </Link>
               <Link
                 href="/services"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
               >
                 <span>All 6 Service Domains</span>
               </Link>

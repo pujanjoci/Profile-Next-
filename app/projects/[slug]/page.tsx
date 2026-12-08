@@ -5,7 +5,9 @@ import Header from '../../components/Header'
 import Footer from '../../components/Footer'
 import { projects } from '../../data/projects'
 import { getProjectDetail } from '../../data/projectDetails'
-import { createPageMetadata, siteConfig } from '../../seo'
+import { projectMetadata } from '@/lib/seo'
+import { projectSchema, breadcrumbSchema } from '@/lib/schema'
+import { JsonLd } from '@/components/JsonLd'
 import {
   getProjectBySlug,
   getAllProjectSlugs,
@@ -19,6 +21,8 @@ import {
   Github,
 } from 'lucide-react'
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   return getAllProjectSlugs().map((slug) => ({ slug }))
 }
@@ -28,19 +32,11 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string }>
 }) {
-  const resolvedParams = await params
-  const project = getProjectBySlug(resolvedParams.slug)
+  const { slug } = await params
+  const project = getProjectBySlug(slug)
   if (!project) return {}
 
-  const detail = getProjectDetail(project.title, project.description)
-
-  return createPageMetadata({
-    title: `${project.title} | Case Study by Pujan Joshi`,
-    description: `${project.title} — ${detail.role} project built with ${project.tech.slice(0, 4).join(', ')}. ${project.description}`,
-    path: `/projects/${resolvedParams.slug}`,
-    image: project.image,
-    imageAlt: `${project.title} project showcase by Pujan Joshi`,
-  })
+  return projectMetadata(project)
 }
 
 export default async function ProjectDetailPage({
@@ -66,66 +62,7 @@ export default async function ProjectDetailPage({
       : projects[0]
 
   const detail = getProjectDetail(project.title, project.description)
-  const isSoftware =
-    project.category === 'Web Apps' || project.category === 'Games'
   const isDesign = project.category === 'Designs'
-
-  // Breadcrumb schema
-  const breadcrumbLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: siteConfig.url,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Projects',
-        item: `${siteConfig.url}/projects`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: project.title,
-        item: `${siteConfig.url}/projects/${resolvedParams.slug}`,
-      },
-    ],
-  }
-
-  // Project creative work or software application schema
-  const projectLd = {
-    '@context': 'https://schema.org',
-    '@type': isSoftware ? 'SoftwareApplication' : 'CreativeWork',
-    name: project.title,
-    description: project.description,
-    url: `${siteConfig.url}/projects/${resolvedParams.slug}`,
-    image: `${siteConfig.url}${project.image}`,
-    author: {
-      '@type': 'Person',
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    creator: {
-      '@type': 'Person',
-      name: siteConfig.name,
-      url: siteConfig.url,
-    },
-    keywords: project.tech.join(', '),
-    ...(isSoftware
-      ? {
-          applicationCategory:
-            project.category === 'Games' ? 'GameApplication' : 'WebApplication',
-          operatingSystem: 'Any',
-        }
-      : {}),
-    ...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
-    ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
-    dateModified: project.updatedAt || '2026-07-30',
-  }
 
   // Related projects in the same category or shared stack
   const relatedProjects = projects
@@ -139,13 +76,13 @@ export default async function ProjectDetailPage({
 
   return (
     <main className="min-h-screen editorial-section transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectLd) }}
+      <JsonLd data={projectSchema(project)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Projects', path: '/projects' },
+          { name: project.title, path: `/projects/${resolvedParams.slug}` },
+        ])}
       />
 
       <Header />
@@ -158,7 +95,7 @@ export default async function ProjectDetailPage({
               <li>
                 <Link
                   href="/"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-purple-500 transition-colors"
                 >
                   Home
                 </Link>
@@ -167,7 +104,7 @@ export default async function ProjectDetailPage({
               <li>
                 <Link
                   href="/projects"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-purple-500 transition-colors"
                 >
                   Projects
                 </Link>
@@ -175,7 +112,7 @@ export default async function ProjectDetailPage({
               <li aria-hidden="true">/</li>
               <li
                 aria-current="page"
-                className="text-orange-500 font-semibold truncate max-w-[220px] sm:max-w-none"
+                className="text-purple-500 font-semibold truncate max-w-[220px] sm:max-w-none"
               >
                 {project.title}
               </li>
@@ -184,7 +121,7 @@ export default async function ProjectDetailPage({
 
           <Link
             href="/projects"
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-orange-500 transition-colors"
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-purple-500 transition-colors"
           >
             <ArrowLeft
               size={14}
@@ -198,7 +135,7 @@ export default async function ProjectDetailPage({
         <header className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-12">
           <div className="lg:col-span-8 space-y-4">
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
-              <span className="text-orange-500 font-semibold">
+              <span className="text-purple-500 font-semibold">
                 CASE STUDY {String(currentIndex + 1).padStart(2, '0')} /{' '}
                 {String(projects.length).padStart(2, '0')}
               </span>
@@ -218,7 +155,7 @@ export default async function ProjectDetailPage({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
               >
                 <span>{isDesign ? 'View Design Folder' : 'Launch Live Demo'}</span>
                 <ExternalLink size={13} />
@@ -229,7 +166,7 @@ export default async function ProjectDetailPage({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
               >
                 <Github size={14} />
                 <span>Repository</span>
@@ -252,7 +189,7 @@ export default async function ProjectDetailPage({
             <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)] block mb-1">
               Discipline
             </span>
-            <p className="font-display font-bold text-sm text-orange-500">
+            <p className="font-display font-bold text-sm text-purple-500">
               {project.category}
             </p>
           </div>
@@ -282,7 +219,7 @@ export default async function ProjectDetailPage({
               alt={`${project.title} project interface by Pujan Joshi`}
               fill
               sizes="(max-width: 1280px) 100vw, 1200px"
-              priority
+              preload
               className="object-cover object-top"
             />
           </div>
@@ -299,7 +236,7 @@ export default async function ProjectDetailPage({
           {/* Left Sticky Summary & Resources (4 Cols) */}
           <aside className="lg:col-span-4 space-y-8 lg:sticky lg:top-28">
             <div className="border border-[var(--ed-border)] bg-[var(--ed-surface)] p-6 space-y-5">
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-orange-500 block">
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-purple-500 block">
                 01 / EXECUTIVE SUMMARY
               </span>
               <p className="text-sm sm:text-base text-[var(--ed-text)] leading-relaxed">
@@ -328,7 +265,7 @@ export default async function ProjectDetailPage({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-between px-4 py-3 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono uppercase tracking-[0.16em] font-semibold hover:bg-orange-500 dark:hover:bg-orange-500 dark:hover:text-white transition-colors"
+                    className="w-full inline-flex items-center justify-between px-4 py-3 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono uppercase tracking-[0.16em] font-semibold hover:bg-purple-500 dark:hover:bg-purple-500 dark:hover:text-white transition-colors"
                   >
                     <span>
                       {isDesign ? 'Open Design Archive' : 'Open Live Application'}
@@ -341,7 +278,7 @@ export default async function ProjectDetailPage({
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-between px-4 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+                    className="w-full inline-flex items-center justify-between px-4 py-3 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.16em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
                   >
                     <span>Inspect Source Code</span>
                     <Github size={14} />
@@ -355,7 +292,7 @@ export default async function ProjectDetailPage({
           <div className="lg:col-span-8 space-y-14">
             {/* Section: What Was Built / Project Objectives */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-orange-500">
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-purple-500">
                 <span>02 / ARCHITECTURE & OBJECTIVES</span>
                 <span className="h-px flex-1 bg-[var(--ed-border)]" />
               </div>
@@ -369,7 +306,7 @@ export default async function ProjectDetailPage({
 
             {/* Section: Challenges & Engineering Solutions */}
             <section className="space-y-4">
-              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-orange-500">
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-purple-500">
                 <span>03 / CHALLENGES & SOLUTIONS</span>
                 <span className="h-px flex-1 bg-[var(--ed-border)]" />
               </div>
@@ -383,7 +320,7 @@ export default async function ProjectDetailPage({
 
             {/* Section: Key Features & Implementation */}
             <section className="space-y-6">
-              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-orange-500">
+              <div className="flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-purple-500">
                 <span>04 / KEY CAPABILITIES & DELIVERABLES</span>
                 <span className="h-px flex-1 bg-[var(--ed-border)]" />
               </div>
@@ -396,7 +333,7 @@ export default async function ProjectDetailPage({
                     key={feat}
                     className="p-5 border border-[var(--ed-border)] bg-[var(--ed-surface)] flex items-start gap-3.5"
                   >
-                    <span className="font-mono text-xs font-bold text-orange-500 mt-0.5">
+                    <span className="font-mono text-xs font-bold text-purple-500 mt-0.5">
                       0{idx + 1}
                     </span>
                     <span className="text-sm text-[var(--ed-text)] leading-relaxed font-medium">
@@ -419,7 +356,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${getProjectSlug(prevProject)}`}
               className="group bg-[var(--ed-bg)] hover:bg-[var(--ed-surface)] p-6 sm:p-8 flex flex-col justify-between gap-4 transition-colors"
             >
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)] group-hover:text-orange-500 transition-colors">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)] group-hover:text-purple-500 transition-colors">
                 <ArrowLeft
                   size={14}
                   className="transition-transform group-hover:-translate-x-1"
@@ -427,7 +364,7 @@ export default async function ProjectDetailPage({
                 <span>Previous Case Study</span>
               </div>
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-orange-500 block mb-1">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-purple-500 block mb-1">
                   {prevProject.category}
                 </span>
                 <p className="font-display text-xl sm:text-2xl font-bold text-[var(--ed-text)]">
@@ -442,7 +379,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${getProjectSlug(nextProject)}`}
               className="group bg-[var(--ed-bg)] hover:bg-[var(--ed-surface)] p-6 sm:p-8 flex flex-col justify-between gap-4 md:items-end md:text-right transition-colors"
             >
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)] group-hover:text-orange-500 transition-colors">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)] group-hover:text-purple-500 transition-colors">
                 <span>Next Case Study</span>
                 <ArrowRight
                   size={14}
@@ -450,7 +387,7 @@ export default async function ProjectDetailPage({
                 />
               </div>
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-orange-500 block mb-1">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-purple-500 block mb-1">
                   {nextProject.category}
                 </span>
                 <p className="font-display text-xl sm:text-2xl font-bold text-[var(--ed-text)]">
@@ -466,7 +403,7 @@ export default async function ProjectDetailPage({
           <section className="pt-12 border-t border-[var(--ed-border)]">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <span className="text-xs font-mono uppercase tracking-[0.2em] text-orange-500 block mb-2">
+                <span className="text-xs font-mono uppercase tracking-[0.2em] text-purple-500 block mb-2">
                   SIMILAR ARCHITECTURE
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
@@ -475,7 +412,7 @@ export default async function ProjectDetailPage({
               </div>
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-orange-500 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-purple-500 transition-colors"
               >
                 <span>All {projects.length} Projects</span>
                 <ArrowUpRight size={14} />
@@ -489,7 +426,7 @@ export default async function ProjectDetailPage({
                   <Link
                     key={rel.title}
                     href={`/projects/${relSlug}`}
-                    className="group block border border-[var(--ed-border)] bg-[var(--ed-surface)] p-4 transition-colors hover:border-orange-500"
+                    className="group block border border-[var(--ed-border)] bg-[var(--ed-surface)] p-4 transition-colors hover:border-purple-500"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-neutral-900 mb-4">
                       <Image
@@ -500,10 +437,10 @@ export default async function ProjectDetailPage({
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                       />
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-widest text-orange-500">
+                    <span className="text-[10px] font-mono uppercase tracking-widest text-purple-500">
                       {rel.category}
                     </span>
-                    <h3 className="font-display text-lg font-bold text-[var(--ed-text)] mt-1 group-hover:text-orange-500 transition-colors">
+                    <h3 className="font-display text-lg font-bold text-[var(--ed-text)] mt-1 group-hover:text-purple-500 transition-colors">
                       {rel.title}
                     </h3>
                   </Link>
@@ -516,7 +453,7 @@ export default async function ProjectDetailPage({
         {/* Commission CTA Banner */}
         <section className="mt-20 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-orange-500 block">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-purple-500 block">
               COLLABORATION
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
@@ -526,7 +463,7 @@ export default async function ProjectDetailPage({
               Explore my{' '}
               <Link
                 href="/services"
-                className="text-orange-500 hover:underline font-medium"
+                className="text-purple-500 hover:underline font-medium"
               >
                 design and development services
               </Link>{' '}
@@ -536,14 +473,14 @@ export default async function ProjectDetailPage({
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
             >
               <span>Contact Pujan Joshi</span>
               <ArrowUpRight size={14} />
             </Link>
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
             >
               <span>View Services</span>
             </Link>

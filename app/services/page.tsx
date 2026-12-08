@@ -13,7 +13,8 @@ import {
   ArrowLeft,
 } from 'lucide-react'
 import Link from 'next/link'
-import { siteConfig } from '../seo'
+import { JsonLd } from '@/components/JsonLd'
+import { breadcrumbSchema } from '@/lib/schema'
 import {
   EditorialReveal,
   EditorialSectionHeader,
@@ -25,7 +26,7 @@ export default function ServicesPage() {
       id: 'ui-ux',
       number: '01',
       icon: Layout,
-      title: 'UI/UX & Interface Design',
+      title: 'UI/UX Designer & Interface Design',
       tagline: 'Editorial Systems & User-Centric Mockups',
       description:
         'I create intuitive web layouts and comprehensive design systems using Figma. Every visual decision—from typographic scale to layout spacing and micro-interactions—is purposefully chosen to match your brand and engage target users.',
@@ -59,7 +60,7 @@ export default function ServicesPage() {
       id: 'web-apps',
       number: '03',
       icon: ShoppingBag,
-      title: 'E-Commerce Integrations',
+      title: 'E-Commerce Website Development',
       tagline: 'Scalable Digital Storefronts',
       description:
         'I develop online storefronts built to scale. From customized catalog navigation and advanced search filters to secure checkout systems and inventory panels, I ensure your store loads instantaneously.',
@@ -125,45 +126,13 @@ export default function ServicesPage() {
     },
   ]
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: siteConfig.url,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Services',
-            item: `${siteConfig.url}/services`,
-          },
-        ],
-      },
-      ...serviceDetails.map((service) => ({
-        '@type': 'Service',
-        name: service.title,
-        description: service.description,
-        provider: {
-          '@type': 'Person',
-          name: siteConfig.name,
-          url: siteConfig.url,
-        },
-        areaServed: 'Worldwide',
-      })),
-    ],
-  }
-
   return (
     <main className="min-h-screen editorial-section transition-colors duration-300">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ])}
       />
       <Header />
 
@@ -175,13 +144,13 @@ export default function ServicesPage() {
               <li>
                 <Link
                   href="/"
-                  className="hover:text-orange-500 transition-colors"
+                  className="hover:text-purple-500 transition-colors"
                 >
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-orange-500 font-semibold">
+              <li aria-current="page" className="text-purple-500 font-semibold">
                 Services
               </li>
             </ol>
@@ -189,7 +158,7 @@ export default function ServicesPage() {
 
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-orange-500 transition-colors"
+            className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:text-purple-500 transition-colors"
           >
             <ArrowLeft
               size={14}
@@ -209,7 +178,7 @@ export default function ServicesPage() {
           rightContent={
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
             >
               <span>Request a Consultation</span>
               <ArrowUpRight size={14} />
@@ -230,7 +199,7 @@ export default function ServicesPage() {
                   {/* Left Column (4 Cols): Index, Icon & Tagline */}
                   <div className="lg:col-span-4 space-y-3">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-orange-500">
+                      <span className="font-mono text-sm font-bold text-purple-500">
                         /{service.number}
                       </span>
                       <span className="h-px w-6 bg-[var(--ed-border-strong)]" />
@@ -239,7 +208,7 @@ export default function ServicesPage() {
                     <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
                       {service.title}
                     </h2>
-                    <p className="text-xs font-mono uppercase tracking-[0.16em] text-orange-500">
+                    <p className="text-xs font-mono uppercase tracking-[0.16em] text-purple-500">
                       {service.tagline}
                     </p>
                   </div>
@@ -253,7 +222,7 @@ export default function ServicesPage() {
                     <div className="pt-2 flex flex-wrap items-center gap-5 text-xs font-mono uppercase tracking-wider">
                       <Link
                         href="/contact"
-                        className="inline-flex items-center gap-1.5 font-semibold text-orange-500 hover:underline"
+                        className="inline-flex items-center gap-1.5 font-semibold text-purple-500 hover:underline"
                       >
                         <span>Inquire About This Service</span>
                         <ArrowUpRight size={13} />
@@ -261,7 +230,7 @@ export default function ServicesPage() {
                       {service.exampleProjectSlug && (
                         <Link
                           href={`/projects/${service.exampleProjectSlug}`}
-                          className="inline-flex items-center gap-1.5 text-[var(--ed-text)] hover:text-orange-500 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-[var(--ed-text)] hover:text-purple-500 transition-colors"
                         >
                           <span>Example: {service.exampleProjectTitle}</span>
                           <ArrowUpRight size={13} />
@@ -281,7 +250,7 @@ export default function ServicesPage() {
                           key={item}
                           className="flex items-start gap-3 text-xs sm:text-sm text-[var(--ed-text)] font-medium"
                         >
-                          <span className="font-mono text-[11px] text-orange-500 font-bold mt-0.5">
+                          <span className="font-mono text-[11px] text-purple-500 font-bold mt-0.5">
                             0{i + 1}
                           </span>
                           <span>{item}</span>
@@ -298,7 +267,7 @@ export default function ServicesPage() {
         {/* Bottom Collaboration CTA */}
         <section className="mt-20 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div className="space-y-2 max-w-xl">
-            <span className="text-xs font-mono uppercase tracking-[0.2em] text-orange-500 block">
+            <span className="text-xs font-mono uppercase tracking-[0.2em] text-purple-500 block">
               COMMISSION A PROJECT
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
@@ -311,14 +280,14 @@ export default function ServicesPage() {
           <div className="flex flex-wrap gap-4 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-purple-500 hover:bg-purple-600 text-white text-xs font-mono uppercase tracking-[0.18em] font-semibold transition-colors"
             >
               <span>Start Collaboration</span>
               <ArrowUpRight size={14} />
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-orange-500 hover:text-orange-500 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 border border-[var(--ed-border-strong)] bg-[var(--ed-bg)] text-xs font-mono uppercase tracking-[0.18em] text-[var(--ed-text)] hover:border-purple-500 hover:text-purple-500 transition-colors"
             >
               <span>View Work Archive</span>
             </Link>

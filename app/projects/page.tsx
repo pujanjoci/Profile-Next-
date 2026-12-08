@@ -16,6 +16,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import ProjectBentoGrid from '../components/ProjectBentoGrid'
 import { projects } from '../data/projects'
 import { getProjectSlug } from '../utils/slug'
 import {
@@ -77,12 +78,12 @@ export default function ProjectsPage() {
         <nav aria-label="Breadcrumb" className="mb-8">
           <ol className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--ed-muted)]">
             <li>
-              <Link href="/" className="hover:text-orange-500 transition-colors">
+              <Link href="/" className="hover:text-purple-500 transition-colors">
                 Home
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-orange-500 font-semibold">
+            <li aria-current="page" className="text-purple-500 font-semibold">
               Projects Directory
             </li>
           </ol>
@@ -102,7 +103,7 @@ export default function ProjectsPage() {
                 onClick={() => setViewMode('grid')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-orange-500 text-white font-semibold'
+                    ? 'bg-purple-500 text-white font-semibold'
                     : 'text-[var(--ed-muted)] hover:text-[var(--ed-text)]'
                 }`}
               >
@@ -114,7 +115,7 @@ export default function ProjectsPage() {
                 onClick={() => setViewMode('index')}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer ${
                   viewMode === 'index'
-                    ? 'bg-orange-500 text-white font-semibold'
+                    ? 'bg-purple-500 text-white font-semibold'
                     : 'text-[var(--ed-muted)] hover:text-[var(--ed-text)]'
                 }`}
               >
@@ -145,7 +146,7 @@ export default function ProjectsPage() {
                     onClick={() => setSelectedCategory(cat)}
                     className={`px-4 py-2.5 text-xs font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer border ${
                       isActive
-                        ? 'border-orange-500 bg-orange-500 text-white font-semibold'
+                        ? 'border-purple-500 bg-purple-500 text-white font-semibold'
                         : 'border-[var(--ed-border)] bg-[var(--ed-surface)] text-[var(--ed-muted)] hover:text-[var(--ed-text)] hover:border-[var(--ed-border-strong)]'
                     }`}
                   >
@@ -171,7 +172,7 @@ export default function ProjectsPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search projects"
-                className="w-full bg-[var(--ed-surface)] border border-[var(--ed-border-strong)] py-2.5 pl-10 pr-9 text-sm text-[var(--ed-text)] placeholder:text-[var(--ed-subtle)] outline-none focus:border-orange-500 transition-colors"
+                className="w-full bg-[var(--ed-surface)] border border-[var(--ed-border-strong)] py-2.5 pl-10 pr-9 text-sm text-[var(--ed-text)] placeholder:text-[var(--ed-subtle)] outline-none focus:border-purple-500 transition-colors"
               />
               {searchQuery && (
                 <button
@@ -208,7 +209,7 @@ export default function ProjectsPage() {
               exit={{ opacity: 0 }}
               className="py-20 text-center border border-dashed border-[var(--ed-border-strong)] bg-[var(--ed-surface)] max-w-xl mx-auto my-8 px-6"
             >
-              <FolderGit2 className="w-10 h-10 mx-auto text-orange-500 mb-4" />
+              <FolderGit2 className="w-10 h-10 mx-auto text-purple-500 mb-4" />
               <h2 className="font-display text-xl font-bold text-[var(--ed-text)] mb-2">
                 No Matching Works Found
               </h2>
@@ -222,7 +223,7 @@ export default function ProjectsPage() {
                   setSearchQuery('')
                   setSelectedCategory('All')
                 }}
-                className="px-5 py-2.5 bg-orange-500 text-white text-xs font-mono uppercase tracking-widest font-semibold cursor-pointer"
+                className="px-5 py-2.5 bg-purple-500 text-white text-xs font-mono uppercase tracking-widest font-semibold cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -234,104 +235,8 @@ export default function ProjectsPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.35 }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14"
             >
-              {filteredProjects.map((project, index) => {
-                const slug = getProjectSlug(project)
-                const isDesign = project.category === 'Designs'
-
-                return (
-                  <article
-                    key={project.title}
-                    className="group flex flex-col justify-between border-b border-[var(--ed-border)] pb-8"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-widest text-[var(--ed-muted)] mb-3">
-                        <span>NO. {String(index + 1).padStart(2, '0')}</span>
-                        <span className="text-orange-500 font-semibold">
-                          {project.category}
-                        </span>
-                      </div>
-
-                      <Link
-                        href={`/projects/${slug}`}
-                        className="relative block aspect-[16/10] w-full overflow-hidden border border-[var(--ed-border)] bg-[var(--ed-surface)] mb-5"
-                      >
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} project by Pujan Joshi`}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                        />
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/15 transition-colors duration-300 flex items-end justify-end p-3">
-                          <span className="inline-flex h-9 w-9 items-center justify-center bg-slate-950 text-white opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                            <ArrowUpRight size={16} />
-                          </span>
-                        </div>
-                      </Link>
-
-                      <h2 className="font-display text-xl font-bold text-[var(--ed-text)] tracking-tight mb-2 group-hover:text-orange-500 transition-colors">
-                        <Link href={`/projects/${slug}`}>{project.title}</Link>
-                      </h2>
-
-                      <p className="text-sm text-[var(--ed-muted)] leading-relaxed mb-5">
-                        {project.description}
-                      </p>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {project.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider border border-[var(--ed-border)] bg-[var(--ed-surface)] text-[var(--ed-muted)]"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
-                      <div className="flex items-center justify-between pt-3 border-t border-[var(--ed-border)] text-xs font-mono uppercase tracking-wider">
-                        <Link
-                          href={`/projects/${slug}`}
-                          className="inline-flex items-center gap-1 font-semibold text-[var(--ed-text)] hover:text-orange-500 transition-colors"
-                        >
-                          <span>Case Study</span>
-                          <ArrowUpRight size={13} />
-                        </Link>
-
-                        <div className="flex items-center gap-4">
-                          {!isDesign && project.repoUrl && (
-                            <a
-                              href={project.repoUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[var(--ed-muted)] hover:text-[var(--ed-text)] transition-colors"
-                              title={`View GitHub repository of ${project.title}`}
-                            >
-                              <Github size={13} />
-                              <span>Code</span>
-                            </a>
-                          )}
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-orange-500 font-semibold hover:underline"
-                            title={`Launch live demo of ${project.title}`}
-                          >
-                            <span>
-                              {isDesign ? 'Designs' : 'Live Demo'}
-                            </span>
-                            <ExternalLink size={12} />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                  </article>
-                )
-              })}
+              <ProjectBentoGrid items={filteredProjects} headingLevel="h2" />
             </motion.section>
           ) : (
             <motion.section
@@ -367,7 +272,7 @@ export default function ProjectsPage() {
                       <div>
                         <Link
                           href={`/projects/${slug}`}
-                          className="font-display font-bold text-base text-[var(--ed-text)] group-hover:text-orange-500 transition-colors"
+                          className="font-display font-bold text-base text-[var(--ed-text)] group-hover:text-purple-500 transition-colors"
                         >
                           {project.title}
                         </Link>
@@ -377,7 +282,7 @@ export default function ProjectsPage() {
                       </div>
                     </div>
 
-                    <div className="md:col-span-2 text-xs font-mono uppercase tracking-wider text-orange-500">
+                    <div className="md:col-span-2 text-xs font-mono uppercase tracking-wider text-purple-500">
                       {project.category}
                     </div>
 
@@ -395,7 +300,7 @@ export default function ProjectsPage() {
                     <div className="md:col-span-2 flex items-center justify-start md:justify-end gap-4 text-xs font-mono uppercase tracking-wider">
                       <Link
                         href={`/projects/${slug}`}
-                        className="text-[var(--ed-text)] hover:text-orange-500 font-semibold inline-flex items-center gap-1"
+                        className="text-[var(--ed-text)] hover:text-purple-500 font-semibold inline-flex items-center gap-1"
                       >
                         <span>Study</span>
                         <ArrowUpRight size={12} />
@@ -414,7 +319,7 @@ export default function ProjectsPage() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-orange-500 font-semibold inline-flex items-center gap-1 hover:underline"
+                        className="text-purple-500 font-semibold inline-flex items-center gap-1 hover:underline"
                       >
                         <span>Live</span>
                         <ExternalLink size={12} />

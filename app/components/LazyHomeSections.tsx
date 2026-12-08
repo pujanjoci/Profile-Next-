@@ -23,17 +23,13 @@ const Testimonials = dynamic(() => import('./Testimonials'), {
   ssr: true,
 })
 
-const DepthFooterWrapper = dynamic(() => import('./DepthFooterWrapper'), {
-  ssr: true,
-})
-
 export default function LazyHomeSections() {
   return (
     <>
       <About
         id="about"
-        name="Pujan"
-        bio="I am a developer and designer based in Nepal, focused on crafting polished, performant web applications and high-fidelity user experiences. With a background that bridges front-end architecture and visual design, I build interfaces that are clean, responsive, and intuitive."
+        name="Pujan Joshi"
+        bio="I'm a freelance web designer and frontend developer based in Bhaktapur, Nepal, building fast, thoughtful websites and web apps with Next.js, React, TypeScript, and Tailwind CSS."
         skills={[
           'React',
           'Next.js',
@@ -60,8 +56,6 @@ export default function LazyHomeSections() {
       <PortfolioExperiences id="experiences" />
 
       <Testimonials id="testimonials" />
-
-      <DepthFooterWrapper contactId="contact" />
     </>
   )
 }

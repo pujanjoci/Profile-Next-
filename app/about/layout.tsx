@@ -1,11 +1,6 @@
-import { createPageMetadata } from '../seo'
+import { pageMeta } from '@/lib/seo'
 
-export const metadata = createPageMetadata({
-  title: 'About Me - Background & Skills',
-  description:
-    'Learn about Pujan Joshi, his full-stack development experience, design skills, technical background, and approach to building polished web experiences.',
-  path: '/about',
-})
+export const metadata = pageMeta.about
 
 export default function AboutLayout({ children }: { children: React.ReactNode }) {
   return children
