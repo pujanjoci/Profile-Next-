@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { motion, AnimatePresence, useInView } from 'framer-motion'
+import { motion, AnimatePresence, useInView } from 'motion/react'
 import {
   Terminal,
   Monitor,
@@ -22,7 +22,6 @@ interface Experience {
   index: string
   title: string
   subtitle: string
-  description: string
   url: string
   icon: typeof Monitor
   badge: string
@@ -151,8 +150,6 @@ export default function PortfolioExperiences({
       index: '01',
       title: 'Windows Portfolio OS',
       subtitle: 'window.pujan-joshi.com.np',
-      description:
-        'A fully interactive browser environment styled like Windows 11. Includes custom draggable and resizable window panels, desktop folders, mini-games, and a built-in VS Code & notepad environment.',
       url: 'https://window.pujan-joshi.com.np',
       icon: Monitor,
       badge: 'Interactive Desktop OS',
@@ -168,8 +165,6 @@ export default function PortfolioExperiences({
       index: '02',
       title: 'Interactive Portfolio Terminal',
       subtitle: 'terminal.pujan-joshi.com.np',
-      description:
-        'A retro developer-friendly command line interface. Browse files, invoke shell commands, inspect directories, and unlock hidden system easter eggs via keyboard input.',
       url: 'https://terminal.pujan-joshi.com.np',
       icon: Terminal,
       badge: 'Command-Line Shell',
@@ -185,8 +180,6 @@ export default function PortfolioExperiences({
       index: '03',
       title: 'Modern Portfolio',
       subtitle: 'www.pujan-joshi.com.np',
-      description:
-        'The primary editorial edition centered around typographic hierarchy, visual performance, and purposeful interactions. Tailored for creative directors, founders, and engineering teams.',
       url: SITE_URL,
       icon: Laptop,
       badge: 'Active Edition',
@@ -360,10 +353,6 @@ export default function PortfolioExperiences({
                           {exp.subtitle}
                         </p>
                       </div>
-
-                      <p className="text-sm sm:text-base text-[var(--ed-muted)] leading-relaxed">
-                        {exp.description}
-                      </p>
 
                       {/* Capabilities Checklist */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">

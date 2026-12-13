@@ -40,5 +40,14 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-#folder
-.gemini
+# AI & agent tooling
+.gemini/
+.antigravity/
+.antigravitycli/
+.planning/
+.skills
+.skills/
+.agents/
+.claude/
+.cursor/
+AI_CONTEXT.md

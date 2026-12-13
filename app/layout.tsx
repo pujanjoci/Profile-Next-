@@ -29,6 +29,7 @@ const syne = Syne({
   variable: '--font-accent',
   weight: ['600', '700', '800'],
   display: 'swap',
+  preload: false,
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -36,6 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains',
   weight: ['400', '500', '600'],
   display: 'swap',
+  preload: false,
 })
 
 const bangers = Bangers({

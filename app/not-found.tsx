@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { Home, ArrowLeft, FolderGit2 } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 
 export default function NotFound() {
   return (

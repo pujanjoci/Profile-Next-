@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { Menu, X, Home, User, FolderGit2, Mail, BookOpen, FileText, Monitor, Quote } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, LayoutGroup } from 'motion/react'
 import { useRouter, usePathname } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
 
@@ -27,18 +27,26 @@ export default function Header() {
   const pathname = usePathname()
   const isHomePage = pathname === '/'
   const [activeSection, setActiveSection] = useState('home')
+  const activeSectionRef = useRef('home')
+  const clickLockRef = useRef<{ target: string; timeoutId: number } | null>(null)
+
+  const clearClickLock = () => {
+    if (clickLockRef.current) {
+      window.clearTimeout(clickLockRef.current.timeoutId)
+      clickLockRef.current = null
+    }
+  }
 
   // Efficient active section detection using requestAnimationFrame
   useEffect(() => {
     if (!isHomePage) return
 
-    const sectionMap = [
-      { id: 'contact', name: 'contact' },
-      { id: 'testimonials', name: 'testimonials' },
-      { id: 'experiences', name: 'experiences' },
-      { id: 'services', name: 'projects' },
-      { id: 'projects', name: 'projects' },
+    const navSections = [
       { id: 'about', name: 'about' },
+      { id: 'projects', name: 'projects' },
+      { id: 'experiences', name: 'experiences' },
+      { id: 'testimonials', name: 'testimonials' },
+      { id: 'contact', name: 'contact' },
     ]
 
     let isTicking = false
@@ -48,37 +56,46 @@ export default function Header() {
       isTicking = true
 
       window.requestAnimationFrame(() => {
+        if (clickLockRef.current) {
+          const { target } = clickLockRef.current
+          const targetEl = target === 'home' ? null : document.getElementById(target)
+          const arrived =
+            target === 'home'
+              ? window.scrollY < 80
+              : Boolean(targetEl && Math.abs(targetEl.getBoundingClientRect().top) <= 100)
+
+          if (arrived) {
+            clearClickLock()
+          } else {
+            isTicking = false
+            return
+          }
+        }
+
         const scrollY = window.scrollY
         const viewportHeight = window.innerHeight
         const documentHeight = document.documentElement.scrollHeight
 
-        if (scrollY < 150) {
-          setActiveSection('home')
-          isTicking = false
-          return
-        }
-
-        if (viewportHeight + scrollY >= documentHeight - 80) {
-          setActiveSection('contact')
-          isTicking = false
-          return
-        }
-
-        const threshold = viewportHeight * 0.4
         let matched = 'home'
 
-        for (const section of sectionMap) {
-          const el = document.getElementById(section.id)
-          if (el) {
-            const rect = el.getBoundingClientRect()
-            if (rect.top <= threshold && rect.bottom >= 0) {
+        if (scrollY < 80) {
+          matched = 'home'
+        } else if (viewportHeight + scrollY >= documentHeight - 40) {
+          matched = 'contact'
+        } else {
+          const threshold = viewportHeight * 0.35
+          for (const section of navSections) {
+            const el = document.getElementById(section.id)
+            if (el && el.getBoundingClientRect().top <= threshold) {
               matched = section.name
-              break
             }
           }
         }
 
-        setActiveSection(matched)
+        if (matched !== activeSectionRef.current) {
+          activeSectionRef.current = matched
+          setActiveSection(matched)
+        }
         isTicking = false
       })
     }
@@ -86,10 +103,15 @@ export default function Header() {
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', handleScroll, { passive: true })
+    window.addEventListener('wheel', clearClickLock, { passive: true })
+    window.addEventListener('touchstart', clearClickLock, { passive: true })
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', handleScroll)
+      window.removeEventListener('wheel', clearClickLock)
+      window.removeEventListener('touchstart', clearClickLock)
+      clearClickLock()
     }
   }, [isHomePage])
 
@@ -188,7 +210,13 @@ export default function Header() {
     if (isHomePage) {
       const targetId = href === '#' ? null : href.replace('#', '')
       const sectionName = targetId === 'experiences' ? 'experiences' : targetId === 'testimonials' ? 'testimonials' : targetId || 'home'
+      activeSectionRef.current = sectionName
       setActiveSection(sectionName)
+      clearClickLock()
+      const timeoutId = window.setTimeout(() => {
+        clickLockRef.current = null
+      }, 900)
+      clickLockRef.current = { target: sectionName, timeoutId }
       smoothScroll(targetId)
       return
     }
@@ -231,71 +259,73 @@ export default function Header() {
 
           {/* Desktop Floating Navigation Pill */}
           <div className="hidden md:block pointer-events-auto">
-            <motion.nav
-              layout
-              className="flex items-center gap-1 border border-slate-200/80 dark:border-white/10 rounded-full p-1.5 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl shadow-xl shadow-slate-900/5 dark:shadow-black/40"
-              initial={false}
-              animate={{ minWidth: showIcons ? '280px' : '520px' }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            >
-              {navItems.map((item) => {
-                const isActive = isItemActive(item)
-                const resolvedHref = item.isRoute
-                  ? item.href
-                  : isHomePage
+            <LayoutGroup id="desktop-nav">
+              <motion.nav
+                layout
+                className="flex items-center gap-1 border border-slate-200/80 dark:border-white/10 rounded-full p-1.5 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl shadow-xl shadow-slate-900/5 dark:shadow-black/40"
+                initial={false}
+                animate={{ minWidth: showIcons ? '280px' : '520px' }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              >
+                {navItems.map((item) => {
+                  const isActive = isItemActive(item)
+                  const resolvedHref = item.isRoute
                     ? item.href
-                    : `/${item.href === '#' ? '' : item.href}`
+                    : isHomePage
+                      ? item.href
+                      : `/${item.href === '#' ? '' : item.href}`
 
-                return (
-                  <a
-                    key={item.name}
-                    href={resolvedHref}
-                    onClick={(e) => handleNavClick(e, item.href, item.isRoute, item.isExternal)}
-                    target={item.isExternal ? "_blank" : undefined}
-                    rel={item.isExternal ? "noopener noreferrer" : undefined}
-                    className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold tracking-tight transition-colors flex items-center justify-center min-w-[56px] sm:min-w-[64px] lg:min-w-[72px] cursor-pointer rounded-full ${
-                      isActive 
-                        ? 'text-purple-500 dark:text-purple-400 font-extrabold' 
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="activeNavBackground"
-                        className="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/30 rounded-full -z-10 shadow-sm"
-                        transition={{ type: "spring", stiffness: 380, damping: 28 }}
-                      />
-                    )}
-                    <AnimatePresence mode="popLayout" initial={false}>
-                      {showIcons ? (
-                        <motion.div
-                          key="icon"
-                          initial={{ opacity: 0, scale: 0.5, y: 8 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.5, y: -8 }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                          className="flex items-center justify-center"
-                        >
-                          <item.icon className="w-4 h-4" />
-                          <span className="sr-only">{item.name}</span>
-                        </motion.div>
-                      ) : (
+                  return (
+                    <a
+                      key={item.name}
+                      href={resolvedHref}
+                      onClick={(e) => handleNavClick(e, item.href, item.isRoute, item.isExternal)}
+                      target={item.isExternal ? "_blank" : undefined}
+                      rel={item.isExternal ? "noopener noreferrer" : undefined}
+                      className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold tracking-tight transition-colors flex items-center justify-center min-w-[56px] sm:min-w-[64px] lg:min-w-[72px] cursor-pointer rounded-full ${
+                        isActive 
+                          ? 'text-purple-500 dark:text-purple-400 font-extrabold' 
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                      }`}
+                    >
+                      {isActive && (
                         <motion.span
-                          key="text"
-                          initial={{ opacity: 0, scale: 0.9, y: -8 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
-                          exit={{ opacity: 0, scale: 0.9, y: 8 }}
-                          transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                          className="whitespace-nowrap"
-                        >
-                          {item.name}
-                        </motion.span>
+                          layoutId="activeNavBackground"
+                          className="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/30 rounded-full -z-10 shadow-sm"
+                          transition={{ type: "spring", stiffness: 550, damping: 42, mass: 0.5 }}
+                        />
                       )}
-                    </AnimatePresence>
-                  </a>
-                )
-              })}
-            </motion.nav>
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        {showIcons ? (
+                          <motion.div
+                            key="icon"
+                            initial={{ opacity: 0, scale: 0.5, y: 8 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.5, y: -8 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className="flex items-center justify-center"
+                          >
+                            <item.icon className="w-4 h-4" />
+                            <span className="sr-only">{item.name}</span>
+                          </motion.div>
+                        ) : (
+                          <motion.span
+                            key="text"
+                            initial={{ opacity: 0, scale: 0.9, y: -8 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 8 }}
+                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                            className="whitespace-nowrap"
+                          >
+                            {item.name}
+                          </motion.span>
+                        )}
+                      </AnimatePresence>
+                    </a>
+                  )
+                })}
+              </motion.nav>
+            </LayoutGroup>
           </div>
 
           <div className="hidden md:block pointer-events-auto absolute right-6 sm:right-8 lg:right-12">

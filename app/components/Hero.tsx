@@ -1,11 +1,12 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion } from 'motion/react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight, Quote, FileText } from 'lucide-react'
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Silkscreen } from 'next/font/google'
+import HeroPhotoTrail from './HeroPhotoTrail'
 
 const silkscreen = Silkscreen({
   subsets: ['latin'],
@@ -13,8 +14,7 @@ const silkscreen = Silkscreen({
   display: 'swap',
 })
 
-export default function Hero() {
-  // Typing effect state with pre-rendered initial value for instantaneous SSR paint
+function HeroRoleTyper() {
   const roles = useMemo(() => ['Web Designer', 'Frontend Developer', 'UI/UX Designer'], [])
   const [displayText, setDisplayText] = useState('Web Designer')
   const [isDeleting, setIsDeleting] = useState(false)
@@ -51,7 +51,22 @@ export default function Hero() {
   }, [displayText, isDeleting, roleIndex, roles, typingSpeed])
 
   return (
-    <section className="relative h-[100dvh] min-h-[560px] max-h-[1200px] w-full overflow-hidden bg-white dark:bg-neutral-950 font-sans flex flex-col justify-end items-center pt-20 sm:pt-24 md:pt-0 md:block">
+    <span className="block text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-neutral-800 dark:text-neutral-200 bangers-regular min-h-[1.2em] leading-tight">
+      {displayText}
+      <span className="animate-pulse inline-block" aria-hidden="true">|</span>
+    </span>
+  )
+}
+
+export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null)
+
+  return (
+    <section
+      ref={heroRef}
+      className="relative h-[100dvh] min-h-[560px] max-h-[1200px] w-full overflow-hidden bg-white dark:bg-neutral-950 font-sans flex flex-col justify-end items-center pt-20 sm:pt-24 md:pt-0 md:block"
+    >
+      <HeroPhotoTrail containerRef={heroRef} />
 
       {/* Text Content - Responsive scaling for low-res & smaller screens */}
       <div className="relative z-30 w-full px-4 text-center mt-auto mb-9 xs:mb-10 sm:mb-11 md:mt-0 md:mb-0 md:absolute md:left-0 md:right-0 md:top-[10%] lg:top-[14%] xl:top-[16%] 2xl:top-[18%] pointer-events-none shrink-0">
@@ -67,10 +82,7 @@ export default function Hero() {
           >
             <span className="dark:text-purple-400/90 text-orange-500/90">Pujan</span>,
           </span>
-          <span className="block text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-neutral-800 dark:text-neutral-200 bangers-regular min-h-[1.2em] leading-tight">
-            {displayText}
-            <span className="animate-pulse inline-block" aria-hidden="true">|</span>
-          </span>
+          <HeroRoleTyper />
         </h1>
       </div>
 

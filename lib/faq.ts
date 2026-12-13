@@ -5,26 +5,26 @@
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Who is Pujan Joshi?",
-    a: "Pujan Joshi is a freelance web designer and frontend developer based in Bhaktapur, Nepal. He designs and builds websites and web applications with Next.js, React, TypeScript and Tailwind CSS, and designs interfaces in Figma.",
+    a: "Hi, I'm Pujan Joshi. And I am a Web Designer and Developer based in Nepal. And sometimes i am a Gamer, Sometimes I am a Designer and Sometimes I am a Developer. I am still creating new things, finding new ideas and gaining new experience, as I work with new technoglogy and gain new experience it is a win.",
   },
   {
-    q: "Is Pujan Joshi available for freelance web design work in Nepal?",
-    a: "Yes. Pujan takes freelance projects from businesses, startups and individuals in Nepal and abroad, including company websites, portfolio websites, e-commerce stores and web apps. Send a brief through the contact page or email contact@pujan-joshi.com.np. He typically replies within 24 hours.",
+    q: "How can I hire a freelance web developer in Nepal?",
+    a: "You can hire Pujan Joshi directly for freelance web development and web design in Nepal or remotely worldwide. Send your project brief through the contact page or email contact@pujan-joshi.com.np—whether you need a business website, portfolio, e-commerce store, or custom web app—and expect a reply within 24 hours.",
   },
   {
-    q: "What web design and development services does Pujan Joshi offer?",
-    a: "UI/UX and interface design (Figma design systems, wireframes and prototypes), custom React and Next.js development, e-commerce websites, interactive web experiences, technical SEO, and Core Web Vitals performance audits. The services page lists all six domains in detail.",
+    q: "What web design and web development services are available in Nepal?",
+    a: "Pujan provides end-to-end web design and frontend web development services: UI/UX interface design and Figma prototypes, custom React and Next.js websites, e-commerce storefronts, interactive web experiences, technical SEO, and Core Web Vitals performance optimization.",
   },
   {
-    q: "Which technologies does Pujan Joshi use?",
-    a: "Frontend: Next.js, React, TypeScript, Tailwind CSS, JavaScript, HTML5 and CSS3. Backend and data: Node.js, Express, Supabase, MySQL and Socket.io. Design: Figma, Adobe Photoshop, Adobe Illustrator and Canva.",
+    q: "How does website freelancing in Nepal work for local and international clients?",
+    a: "Working with a freelance web developer in Nepal gives startups, businesses, and individuals direct collaboration from UI/UX wireframes to production launch without agency overhead. Based in Bhaktapur, Pujan works with clients across Kathmandu, Bhaktapur, and Nepal as well as remote clients abroad.",
   },
   {
-    q: "Where is Pujan Joshi based and which areas does he serve?",
-    a: "Pujan is based in Bhaktapur in the Kathmandu Valley, Nepal. He works with clients in Kathmandu, Bhaktapur and across Nepal, and works remotely with clients abroad.",
+    q: "What technologies does a modern Next.js and React web developer use?",
+    a: "To build fast, responsive, SEO-ready websites, Pujan uses Next.js (App Router), React, TypeScript, Tailwind CSS, HTML5, and CSS3 on the frontend; Node.js, Express, Supabase, MySQL, and Socket.io on the backend; and Figma, Adobe Photoshop, Adobe Illustrator, and Canva for web design.",
   },
   {
-    q: "What kinds of websites has Pujan Joshi built?",
-    a: "Company websites (White Zebra Consulting, Professional Edge Global, Everest Claims, S. Suresh & Associates, Archio Designs), personal portfolio websites for clients, e-commerce storefronts, a hotel management system, and interactive projects such as a browser-based Windows 11 simulation and a multiplayer web game.",
+    q: "What types of web design and development projects has Pujan Joshi built?",
+    a: "Pujan has designed and built company websites (White Zebra Consulting, Professional Edge Global, Everest Claims, S. Suresh & Associates, Archio Designs), personal portfolios, e-commerce storefronts, a hotel management system, and interactive web experiences including a browser-based Windows 11 simulation and a multiplayer web game.",
   },
 ];
