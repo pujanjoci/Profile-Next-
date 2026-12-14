@@ -40,6 +40,9 @@ export default function InstagramProfile({
 
   return (
     <div className="max-w-[935px] mx-auto px-3 sm:px-6 pt-24 pb-20">
+      <h1 className="sr-only">
+        Design Gallery: UI, Branding &amp; Graphic Work by Pujan Joshi
+      </h1>
       {/* Profile Header */}
       <header className="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-12 mb-8 sm:mb-10 px-1">
         <div className="flex items-center gap-5 sm:block">
@@ -59,9 +62,9 @@ export default function InstagramProfile({
           {/* Mobile Title & Actions */}
           <div className="sm:hidden space-y-2.5">
             <div className="flex items-center gap-1.5">
-              <h1 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              <p className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
                 {GALLERY_PROFILE.username}
-              </h1>
+              </p>
               <BadgeCheck
                 size={16}
                 className="text-sky-500 fill-sky-500 stroke-white dark:stroke-neutral-950"
@@ -90,9 +93,9 @@ export default function InstagramProfile({
           {/* Desktop Title & Actions */}
           <div className="hidden sm:flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-1.5">
-              <h1 className="text-xl font-normal text-neutral-900 dark:text-neutral-100">
+              <p className="text-xl font-normal text-neutral-900 dark:text-neutral-100">
                 {GALLERY_PROFILE.username}
-              </h1>
+              </p>
               <BadgeCheck
                 size={18}
                 className="text-sky-500 fill-sky-500 stroke-white dark:stroke-neutral-950"

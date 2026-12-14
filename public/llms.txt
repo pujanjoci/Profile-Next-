@@ -16,6 +16,7 @@
 - [Home](https://www.pujan-joshi.com.np/): overview, featured work and testimonials
 - [Services](https://www.pujan-joshi.com.np/services): UI/UX design, custom Next.js development, e-commerce, interactive experiences, technical SEO and performance audits
 - [Projects](https://www.pujan-joshi.com.np/projects): all 23 case studies
+- [Gallery](https://www.pujan-joshi.com.np/gallery): UI design, branding and graphic design showcase
 - [About](https://www.pujan-joshi.com.np/about): background and approach
 - [Resume](https://www.pujan-joshi.com.np/resume): full work history and skills
 - [Contact](https://www.pujan-joshi.com.np/contact): hire Pujan for a project

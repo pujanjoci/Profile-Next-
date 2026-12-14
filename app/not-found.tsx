@@ -7,10 +7,8 @@ import { motion } from 'motion/react'
 export default function NotFound() {
   return (
     <main className="min-h-screen w-full relative flex items-center justify-center editorial-section overflow-hidden transition-colors duration-300">
-      <head>
-        <title>404: Page Not Found | Pujan Joshi</title>
-        <meta name="robots" content="noindex, nofollow" />
-      </head>
+      <title>404: Page Not Found | Pujan Joshi</title>
+      <meta name="robots" content="noindex, nofollow" />
 
       <div className="relative z-10 max-w-xl w-full px-6 py-16 border border-[var(--ed-border-strong)] bg-[var(--ed-surface)] flex flex-col items-center text-center mx-4">
         <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-purple-500 mb-3">

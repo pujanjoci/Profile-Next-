@@ -105,13 +105,6 @@ export const baseMetadata: Metadata = {
     description: homeDescription,
     images: [siteConfig.ogImage],
   },
-  icons: {
-    icon: [
-      { url: "/favicon.ico", type: "image/x-icon" },
-      { url: "/icon.png", type: "image/png" },
-    ],
-    apple: [{ url: "/apple-icon.png", type: "image/png" }],
-  },
   robots: {
     index: true,
     follow: true,
@@ -174,12 +167,21 @@ function buildProjectTitle(p: Project): string {
   return p.title.slice(0, maxPrefixLen).trimEnd();
 }
 
+function buildProjectDescription(p: Project): string {
+  const withCredit = `${p.description} Built by Pujan Joshi.`;
+  if (withCredit.length <= 160) return withCredit;
+  if (p.description.length <= 160) return p.description;
+  const trimmed = p.description.slice(0, 157);
+  const lastSpace = trimmed.lastIndexOf(" ");
+  return `${(lastSpace > 100 ? trimmed.slice(0, lastSpace) : trimmed).trimEnd()}…`;
+}
+
 /** For app/projects/[slug]/page.tsx -> generateMetadata. */
 export function projectMetadata(p: Project): Metadata {
   const slug = getProjectSlug(p);
   return pageMetadata({
     title: buildProjectTitle(p),
-    description: `${p.description} Case study by Pujan Joshi, freelance web designer and frontend developer in Nepal.`,
+    description: buildProjectDescription(p),
     path: `/projects/${slug}`,
     image: p.image,
   });
@@ -211,7 +213,7 @@ export const pageMeta = {
   gallery: pageMetadata({
     title: "Design Gallery: UI, Branding & Graphic Work",
     description:
-      "A gallery of UI design, branding and graphic design work by Pujan Joshi, freelance web designer in Nepal.",
+      "Explore UI/UX interfaces, brand visuals, and graphic design work by Pujan Joshi, freelance web designer and frontend developer in Nepal.",
     path: "/gallery",
   }),
   resume: pageMetadata({

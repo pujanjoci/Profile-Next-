@@ -37,6 +37,66 @@ const nextConfig: NextConfig = {
         destination: '/',
         permanent: true,
       },
+      {
+        source: '/index.html',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/contact.html',
+        destination: '/contact',
+        statusCode: 301,
+      },
+      {
+        source: '/sitemap.html',
+        destination: '/sitemap.xml',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/gallery.html',
+        destination: '/gallery',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/contact.html',
+        destination: '/contact',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/career.html',
+        destination: '/resume',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/education.html',
+        destination: '/resume',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/skills.html',
+        destination: '/#skills',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/hobbies.html',
+        destination: '/about',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/pages/testimonials.html',
+        destination: '/#testimonials',
+        statusCode: 301,
+      },
+      {
+        source: '/SRC/:path*',
+        destination: '/',
+        statusCode: 301,
+      },
+      {
+        source: '/Assets/resume/resume.pdf',
+        destination: '/resume/Resume_Pujan-Joshi.pdf',
+        statusCode: 301,
+      },
     ]
   },
 };

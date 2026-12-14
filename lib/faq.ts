@@ -5,7 +5,7 @@
 export const faqs: { q: string; a: string }[] = [
   {
     q: "Who is Pujan Joshi?",
-    a: "Hi, I'm Pujan Joshi. And I am a Web Designer and Developer based in Nepal. And sometimes i am a Gamer, Sometimes I am a Designer and Sometimes I am a Developer. I am still creating new things, finding new ideas and gaining new experience, as I work with new technoglogy and gain new experience it is a win.",
+    a: "Hi, I'm Pujan Joshi, a web designer and frontend developer based in Nepal. Sometimes I'm a gamer, sometimes a designer, and sometimes a developer—always creating new things, exploring fresh ideas, and learning new technology to deliver better work.",
   },
   {
     q: "How can I hire a freelance web developer in Nepal?",
