@@ -1,20 +1,33 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useEffect, useMemo, type RefObject } from 'react'
+import { useCallback, useMemo, type RefObject } from 'react'
 import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
+import { GALLERY_POSTS, type GalleryPost } from '@/app/data/gallery'
 
-const TRAIL_IMAGES = [
-  '/images/profile-1.webp',
-  '/images/profile-2.webp',
-  '/images/profile-3.webp',
-  '/images/profile-4.webp',
-  '/images/profile-5.webp',
-  '/images/profile-6.webp',
-  '/images/profile-7.webp',
-  '/images/profile-8.webp',
-  '/images/profile-9.webp',
-] as const
+const ASPECT_CARD_META: Record<
+  GalleryPost['aspect'],
+  { className: string; width: number; height: number; sizes: string }
+> = {
+  landscape: {
+    className: 'w-[184px] h-[116px] lg:w-[216px] lg:h-[136px]',
+    width: 216,
+    height: 136,
+    sizes: '220px',
+  },
+  square: {
+    className: 'w-[136px] h-[136px] lg:w-[152px] lg:h-[152px]',
+    width: 152,
+    height: 152,
+    sizes: '160px',
+  },
+  portrait: {
+    className: 'w-[128px] h-[160px] lg:w-[144px] lg:h-[180px]',
+    width: 144,
+    height: 180,
+    sizes: '160px',
+  },
+}
 
 interface HeroPhotoTrailProps {
   containerRef: RefObject<HTMLElement | null>
@@ -25,23 +38,6 @@ interface HeroPhotoTrailProps {
  * invisible central showcase exclusion circle (no visible line is drawn).
  */
 export default function HeroPhotoTrail({ containerRef }: HeroPhotoTrailProps) {
-  useEffect(() => {
-    const preload = () => {
-      TRAIL_IMAGES.forEach((src) => {
-        const img = new window.Image()
-        img.src = src
-      })
-    }
-
-    if (typeof window.requestIdleCallback === 'function') {
-      const idleId = window.requestIdleCallback(preload, { timeout: 1500 })
-      return () => window.cancelIdleCallback(idleId)
-    }
-
-    const timerId = window.setTimeout(preload, 800)
-    return () => window.clearTimeout(timerId)
-  }, [])
-
   const shouldTrigger = useCallback((x: number, y: number, rect: DOMRect) => {
     if (rect.width < 480) return false
     const cx = rect.width * 0.5
@@ -93,22 +89,26 @@ export default function HeroPhotoTrail({ containerRef }: HeroPhotoTrailProps) {
         trailElementAnimationKeyframes={trailElementAnimationKeyframes}
         className="relative h-full w-full overflow-hidden pointer-events-none select-none"
       >
-        {TRAIL_IMAGES.map((src) => (
-          <ImageTrailItem
-            key={src}
-            className="w-[128px] h-[160px] lg:w-[144px] lg:h-[180px] rounded-2xl overflow-hidden shadow-2xl shadow-black/25 dark:shadow-black/60 ring-1 ring-black/10 dark:ring-white/15 bg-neutral-100 dark:bg-neutral-900"
-          >
-            <Image
-              src={src}
-              alt=""
-              width={144}
-              height={180}
-              unoptimized
-              draggable={false}
-              className="w-full h-full object-cover"
-            />
-          </ImageTrailItem>
-        ))}
+        {GALLERY_POSTS.map((post) => {
+          const meta = ASPECT_CARD_META[post.aspect]
+          return (
+            <ImageTrailItem
+              key={post.id}
+              className={`${meta.className} rounded-2xl overflow-hidden shadow-2xl shadow-black/25 dark:shadow-black/60 ring-1 ring-black/10 dark:ring-white/15 bg-neutral-100 dark:bg-neutral-900`}
+            >
+              <Image
+                src={post.src}
+                alt=""
+                width={meta.width}
+                height={meta.height}
+                sizes={meta.sizes}
+                quality={75}
+                draggable={false}
+                className="w-full h-full object-cover"
+              />
+            </ImageTrailItem>
+          )
+        })}
       </ImageTrail>
     </div>
   )
