@@ -78,34 +78,38 @@ export default function HeroPhotoTrail({ containerRef }: HeroPhotoTrailProps) {
   )
 
   return (
-    <ImageTrail
+    <div
       aria-hidden="true"
-      containerTargetRef={containerRef}
-      shouldTrigger={shouldTrigger}
-      threshold={60}
-      intensity={0.45}
-      repeatChildren={2}
-      keyframes={keyframes}
-      keyframesOptions={keyframesOptions}
-      trailElementAnimationKeyframes={trailElementAnimationKeyframes}
-      className="absolute inset-0 z-20 overflow-hidden pointer-events-none select-none"
+      className="hidden min-[480px]:block absolute inset-0 z-20 overflow-hidden pointer-events-none select-none"
     >
-      {TRAIL_IMAGES.map((src) => (
-        <ImageTrailItem
-          key={src}
-          className="w-[128px] h-[160px] lg:w-[144px] lg:h-[180px] rounded-2xl overflow-hidden shadow-2xl shadow-black/25 dark:shadow-black/60 ring-1 ring-black/10 dark:ring-white/15 bg-neutral-100 dark:bg-neutral-900"
-        >
-          <Image
-            src={src}
-            alt=""
-            width={144}
-            height={180}
-            unoptimized
-            draggable={false}
-            className="w-full h-full object-cover"
-          />
-        </ImageTrailItem>
-      ))}
-    </ImageTrail>
+      <ImageTrail
+        containerTargetRef={containerRef}
+        shouldTrigger={shouldTrigger}
+        threshold={60}
+        intensity={0.45}
+        repeatChildren={2}
+        keyframes={keyframes}
+        keyframesOptions={keyframesOptions}
+        trailElementAnimationKeyframes={trailElementAnimationKeyframes}
+        className="relative h-full w-full overflow-hidden pointer-events-none select-none"
+      >
+        {TRAIL_IMAGES.map((src) => (
+          <ImageTrailItem
+            key={src}
+            className="w-[128px] h-[160px] lg:w-[144px] lg:h-[180px] rounded-2xl overflow-hidden shadow-2xl shadow-black/25 dark:shadow-black/60 ring-1 ring-black/10 dark:ring-white/15 bg-neutral-100 dark:bg-neutral-900"
+          >
+            <Image
+              src={src}
+              alt=""
+              width={144}
+              height={180}
+              unoptimized
+              draggable={false}
+              className="w-full h-full object-cover"
+            />
+          </ImageTrailItem>
+        ))}
+      </ImageTrail>
+    </div>
   )
 }
