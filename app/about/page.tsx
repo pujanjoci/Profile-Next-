@@ -5,7 +5,7 @@ import SkillsSection from '../components/SkillsSection'
 import Footer from '../components/Footer'
 import Header from '../components/Header'
 import Link from 'next/link'
-import { ArrowUpRight, FileText } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { JsonLd } from '@/components/JsonLd'
 import { breadcrumbSchema } from '@/lib/schema'
 
@@ -76,7 +76,6 @@ export default function AboutPage() {
               href="/resume"
               className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-mono uppercase tracking-[0.18em] font-semibold hover:bg-purple-500 dark:hover:bg-purple-500 dark:hover:text-white transition-colors"
             >
-              <FileText size={14} />
               <span>View Resume</span>
             </Link>
             <Link

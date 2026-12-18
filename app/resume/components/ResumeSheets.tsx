@@ -44,11 +44,11 @@ function HighlightText({ text, query }: { text: string; query: string }) {
 function SheetHeader() {
   return (
     <header className="border-b-2 border-neutral-900 pb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
-      <div className="border-l-4 border-[#FA0F00] pl-4">
+      <div className="border-l-4 border-neutral-900 pl-4">
         <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950 uppercase">
           {RESUME_CONTACT.name}
         </h1>
-        <p className="text-xs sm:text-sm font-mono text-[#B91C1C] mt-1.5 uppercase tracking-[0.18em] font-semibold">
+        <p className="text-xs sm:text-sm font-mono text-[#1D4ED8] mt-1.5 uppercase tracking-[0.18em] font-semibold">
           {RESUME_CONTACT.title}
         </p>
       </div>
@@ -56,38 +56,38 @@ function SheetHeader() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-1.5 text-xs font-mono text-neutral-700">
         <a
           href={`mailto:${RESUME_CONTACT.email}`}
-          className="flex items-center gap-1.5 hover:text-[#FA0F00] transition-colors"
+          className="flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
         >
-          <Mail size={12} className="text-[#B91C1C] shrink-0" />
+          <Mail size={12} className="text-[#1D4ED8] shrink-0" />
           <span>{RESUME_CONTACT.email}</span>
         </a>
         <a
           href={RESUME_CONTACT.phoneHref}
-          className="flex items-center gap-1.5 hover:text-[#FA0F00] transition-colors"
+          className="flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
         >
-          <Phone size={12} className="text-[#B91C1C] shrink-0" />
+          <Phone size={12} className="text-[#1D4ED8] shrink-0" />
           <span>{RESUME_CONTACT.phone}</span>
         </a>
         <a
           href={RESUME_CONTACT.websiteUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 hover:text-[#FA0F00] transition-colors"
+          className="flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
         >
-          <Globe size={12} className="text-[#B91C1C] shrink-0" />
+          <Globe size={12} className="text-[#1D4ED8] shrink-0" />
           <span>{RESUME_CONTACT.websiteLabel}</span>
         </a>
         <a
           href={RESUME_CONTACT.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 hover:text-[#FA0F00] transition-colors"
+          className="flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
         >
-          <Github size={12} className="text-[#B91C1C] shrink-0" />
+          <Github size={12} className="text-[#1D4ED8] shrink-0" />
           <span>{RESUME_CONTACT.githubLabel}</span>
         </a>
         <div className="flex items-center gap-1.5 sm:col-span-2 text-neutral-900">
-          <MapPin size={12} className="text-[#B91C1C] shrink-0" />
+          <MapPin size={12} className="text-[#1D4ED8] shrink-0" />
           <span>{RESUME_CONTACT.location}</span>
         </div>
       </div>
@@ -106,7 +106,7 @@ function SheetFooter({ page }: { page: 1 | 2 }) {
   )
 }
 
-export default function ResumeSheets({
+const ResumeSheets = React.memo(function ResumeSheets({
   searchQuery,
   zoom,
 }: {
@@ -116,7 +116,7 @@ export default function ResumeSheets({
   const paperMaxWidth = `${Math.round(816 * (zoom / 100))}px`
   const sheetStyle = { '--paper-max-w': paperMaxWidth } as React.CSSProperties
   const sheetClass =
-    'w-full md:max-w-[var(--paper-max-w)] mx-auto bg-white text-neutral-900 shadow-[0_12px_36px_rgba(0,0,0,0.22)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.65)] ring-1 ring-black/10 p-5 sm:p-10 md:p-14 transition-[max-width] duration-200 print:shadow-none print:ring-0 print:max-w-none print:p-0'
+    'w-full md:max-w-[var(--paper-max-w)] mx-auto bg-white text-neutral-900 shadow-xl ring-1 ring-black/10 p-5 sm:p-10 md:p-14 [contain:layout_style] print:shadow-none print:ring-0 print:max-w-none print:p-0'
 
   return (
     <div className="space-y-6 sm:space-y-8 print:space-y-0">
@@ -131,7 +131,7 @@ export default function ResumeSheets({
 
         {/* Profile Summary */}
         <section id="sec-profile" className="py-6 border-b border-neutral-200 scroll-mt-28">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B91C1C] font-bold mb-2.5">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1D4ED8] font-bold mb-2.5">
             Profile Summary
           </h2>
           <p className="text-neutral-800 text-xs sm:text-sm leading-relaxed">
@@ -141,7 +141,7 @@ export default function ResumeSheets({
 
         {/* Work Experience */}
         <section id="sec-experience" className="pt-6 scroll-mt-28">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B91C1C] font-bold mb-5">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1D4ED8] font-bold mb-5">
             Work Experience
           </h2>
 
@@ -153,7 +153,7 @@ export default function ResumeSheets({
                     <h3 className="font-display text-base font-bold text-neutral-950">
                       <HighlightText text={exp.role} query={searchQuery} />
                     </h3>
-                    <p className="text-xs font-mono text-[#B91C1C] font-medium">
+                    <p className="text-xs font-mono text-[#1D4ED8] font-medium">
                       <HighlightText text={exp.company} query={searchQuery} />{' '}
                       <span className="text-neutral-500">· {exp.location}</span>
                     </p>
@@ -176,7 +176,7 @@ export default function ResumeSheets({
                                 href={part}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[#B91C1C] hover:underline font-medium break-all"
+                                className="text-[#1D4ED8] hover:underline font-medium break-all"
                               >
                                 <HighlightText text={part} query={searchQuery} />
                               </a>
@@ -213,7 +213,7 @@ export default function ResumeSheets({
 
         {/* Technical Skills */}
         <section id="sec-skills" className="pb-6 border-b border-neutral-200 scroll-mt-28">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B91C1C] font-bold mb-4">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1D4ED8] font-bold mb-4">
             Technical Skills &amp; Capabilities
           </h2>
 
@@ -240,7 +240,7 @@ export default function ResumeSheets({
 
         {/* Selected Projects */}
         <section id="sec-projects" className="py-6 border-b border-neutral-200 scroll-mt-28">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B91C1C] font-bold mb-4">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1D4ED8] font-bold mb-4">
             Selected Projects
           </h2>
 
@@ -254,7 +254,7 @@ export default function ResumeSheets({
                   <h3 className="font-display text-sm font-bold text-neutral-950">
                     <HighlightText text={proj.title} query={searchQuery} />
                   </h3>
-                  <p className="text-[11px] font-mono text-[#B91C1C] mt-0.5 mb-2">
+                  <p className="text-[11px] font-mono text-[#1D4ED8] mt-0.5 mb-2">
                     <HighlightText text={proj.role} query={searchQuery} />
                   </p>
                   <p className="text-xs text-neutral-700 leading-relaxed mb-3">
@@ -269,7 +269,7 @@ export default function ResumeSheets({
                         href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-semibold text-[#B91C1C] hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-[#1D4ED8] hover:underline"
                       >
                         <ExternalLink size={11} />
                         <span>Live Demo</span>
@@ -306,7 +306,7 @@ export default function ResumeSheets({
 
         {/* Education */}
         <section id="sec-education" className="pt-6 scroll-mt-28">
-          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#B91C1C] font-bold mb-4">
+          <h2 className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#1D4ED8] font-bold mb-4">
             Education
           </h2>
 
@@ -321,7 +321,7 @@ export default function ResumeSheets({
                     {edu.period}
                   </span>
                 </div>
-                <p className="text-xs font-mono text-[#B91C1C] font-medium">
+                <p className="text-xs font-mono text-[#1D4ED8] font-medium">
                   <HighlightText text={edu.institution} query={searchQuery} />
                 </p>
                 <p className="text-xs text-neutral-700 leading-relaxed">
@@ -336,4 +336,6 @@ export default function ResumeSheets({
       </article>
     </div>
   )
-}
+})
+
+export default ResumeSheets

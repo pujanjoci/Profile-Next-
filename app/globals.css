@@ -192,4 +192,24 @@ body {
   animation: spinSlow 8s linear infinite;
 }
 
+/* Liquid ink-splash theme transition */
+html.theme-ink-transition,
+html.theme-ink-transition * {
+  transition-duration: 0s !important;
+}
+
+html.theme-ink-transition::view-transition-old(root),
+html.theme-ink-transition::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-ink-transition::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-ink-transition::view-transition-new(root) {
+  z-index: 9999;
+}
+
 

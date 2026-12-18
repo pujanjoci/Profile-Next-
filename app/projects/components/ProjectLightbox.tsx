@@ -6,15 +6,12 @@ import Link from 'next/link'
 import {
   ArrowLeft,
   ArrowUpRight,
-  Calendar,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Folder,
   Github,
   Heart,
   Info,
-  Layers,
   Share2,
 } from 'lucide-react'
 import { type Project } from '@/app/data/projects'
@@ -230,48 +227,39 @@ export default function ProjectLightbox({
                   Details
                 </p>
 
-                <div className="flex items-start gap-3 text-sm">
-                  <Folder size={17} className="text-neutral-500 mt-0.5 shrink-0" />
-                  <div>
-                    <p className="font-medium text-neutral-900 dark:text-neutral-100">
-                      {project.category}
-                    </p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Album collection
-                    </p>
-                  </div>
+                <div>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Album collection
+                  </p>
+                  <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                    {project.category}
+                  </p>
                 </div>
 
                 {project.updatedAt && (
-                  <div className="flex items-start gap-3 text-sm">
-                    <Calendar size={17} className="text-neutral-500 mt-0.5 shrink-0" />
-                    <div>
-                      <p className="font-medium text-neutral-900 dark:text-neutral-100">
-                        {project.updatedAt}
-                      </p>
-                      <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                        Last updated
-                      </p>
-                    </div>
+                  <div>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Last updated
+                    </p>
+                    <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                      {project.updatedAt}
+                    </p>
                   </div>
                 )}
 
-                <div className="flex items-start gap-3 text-sm">
-                  <Layers size={17} className="text-neutral-500 mt-0.5 shrink-0" />
-                  <div className="space-y-2">
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                      Built with
-                    </p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-2.5 py-0.5 rounded-full bg-[#F0F4F9] dark:bg-neutral-800 text-xs text-neutral-800 dark:text-neutral-200"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                <div className="space-y-2">
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                    Built with
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-0.5 rounded-full bg-[#F0F4F9] dark:bg-neutral-800 text-xs text-neutral-800 dark:text-neutral-200"
+                      >
+                        {t}
+                      </span>
+                    ))}
                   </div>
                 </div>
               </div>

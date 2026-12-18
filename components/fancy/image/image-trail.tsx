@@ -198,8 +198,9 @@ const ImageTrail = ({
       const items = allImages.current
       if (distance > threshold && items.length > 0) {
         const N = items.length
-        const current = currentId.current
+        const current = currentId.current % N
         const el = items[current]
+        if (!el) return
         const size = itemSizes.current[current] ?? { width: 144, height: 180 }
 
         zCounterRef.current += 1

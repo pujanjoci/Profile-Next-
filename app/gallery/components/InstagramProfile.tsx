@@ -8,7 +8,6 @@ import {
   Bookmark,
   Grid3X3,
   Heart,
-  Link as LinkIcon,
 } from 'lucide-react'
 import {
   GALLERY_HIGHLIGHTS,
@@ -127,10 +126,9 @@ export default function InstagramProfile({
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-1 font-semibold text-sky-600 dark:text-sky-400 hover:underline pt-0.5"
+              className="inline-block font-semibold text-sky-600 dark:text-sky-400 hover:underline pt-0.5"
             >
-              <LinkIcon size={12} />
-              <span>{GALLERY_PROFILE.websiteLabel}</span>
+              {GALLERY_PROFILE.websiteLabel}
             </Link>
           </div>
         </div>

@@ -5,7 +5,6 @@ import { motion, AnimatePresence, useInView } from 'motion/react'
 import {
   Terminal,
   Monitor,
-  Laptop,
   ExternalLink,
   X,
   Loader2,
@@ -23,7 +22,6 @@ interface Experience {
   title: string
   subtitle: string
   url: string
-  icon: typeof Monitor
   badge: string
   features: string[]
 }
@@ -151,7 +149,6 @@ export default function PortfolioExperiences({
       title: 'Windows Portfolio OS',
       subtitle: 'window.pujan-joshi.com.np',
       url: 'https://window.pujan-joshi.com.np',
-      icon: Monitor,
       badge: 'Interactive Desktop OS',
       features: [
         'Draggable Multi-Window OS',
@@ -166,7 +163,6 @@ export default function PortfolioExperiences({
       title: 'Interactive Portfolio Terminal',
       subtitle: 'terminal.pujan-joshi.com.np',
       url: 'https://terminal.pujan-joshi.com.np',
-      icon: Terminal,
       badge: 'Command-Line Shell',
       features: [
         'Full Custom CLI Engine',
@@ -181,7 +177,6 @@ export default function PortfolioExperiences({
       title: 'Modern Portfolio',
       subtitle: 'www.pujan-joshi.com.np',
       url: SITE_URL,
-      icon: Laptop,
       badge: 'Active Edition',
       features: [
         'Next.js 16 App Router',
@@ -212,7 +207,6 @@ export default function PortfolioExperiences({
         {/* Editorial Showcase Rows */}
         <div className="space-y-12 md:space-y-16">
           {experiences.map((exp, idx) => {
-            const Icon = exp.icon
             const isCurrent = exp.id === 'standard'
 
             return (
@@ -343,12 +337,9 @@ export default function PortfolioExperiences({
                       </div>
 
                       <div className="space-y-1.5">
-                        <div className="flex items-center gap-3">
-                          <Icon className="w-5 h-5 text-purple-500 shrink-0" />
-                          <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
-                            {exp.title}
-                          </h3>
-                        </div>
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
+                          {exp.title}
+                        </h3>
                         <p className="text-xs font-mono text-[var(--ed-muted)]">
                           {exp.subtitle}
                         </p>

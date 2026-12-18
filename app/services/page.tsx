@@ -3,12 +3,6 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import {
-  Layout,
-  Code2,
-  ShoppingBag,
-  Terminal,
-  Search,
-  Gauge,
   ArrowUpRight,
   ArrowLeft,
 } from 'lucide-react'
@@ -25,7 +19,6 @@ export default function ServicesPage() {
     {
       id: 'ui-ux',
       number: '01',
-      icon: Layout,
       title: 'UI/UX Designer & Interface Design',
       tagline: 'Editorial Systems & User-Centric Mockups',
       description:
@@ -42,7 +35,6 @@ export default function ServicesPage() {
     {
       id: 'architecture',
       number: '02',
-      icon: Code2,
       title: 'Custom React & Next.js Development',
       tagline: 'High-Performance Frontend Architecture',
       description:
@@ -59,7 +51,6 @@ export default function ServicesPage() {
     {
       id: 'web-apps',
       number: '03',
-      icon: ShoppingBag,
       title: 'E-Commerce Website Development',
       tagline: 'Scalable Digital Storefronts',
       description:
@@ -76,7 +67,6 @@ export default function ServicesPage() {
     {
       id: 'performance',
       number: '04',
-      icon: Terminal,
       title: 'Simulations & Interactive Concept Sites',
       tagline: 'Bespoke Interactive Web Environments',
       description:
@@ -93,7 +83,6 @@ export default function ServicesPage() {
     {
       id: 'seo',
       number: '05',
-      icon: Search,
       title: 'Search Engine Optimization (SEO)',
       tagline: 'Technical Visibility & Structured Data',
       description:
@@ -110,7 +99,6 @@ export default function ServicesPage() {
     {
       id: 'audits',
       number: '06',
-      icon: Gauge,
       title: 'Performance Optimization & Audits',
       tagline: 'Core Web Vitals Engineering',
       description:
@@ -188,22 +176,19 @@ export default function ServicesPage() {
 
         {/* Editorial Numbered Service Specifications */}
         <div className="divide-y divide-[var(--ed-border)] border-t border-b border-[var(--ed-border)]">
-          {serviceDetails.map((service, index) => {
-            const Icon = service.icon
-            return (
+          {serviceDetails.map((service, index) => (
               <EditorialReveal key={service.title} delay={index * 0.04}>
                 <section
                   id={service.id}
                   className="py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start scroll-mt-28"
                 >
-                  {/* Left Column (4 Cols): Index, Icon & Tagline */}
+                  {/* Left Column (4 Cols): Index & Tagline */}
                   <div className="lg:col-span-4 space-y-3">
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-sm font-bold text-purple-500">
                         /{service.number}
                       </span>
                       <span className="h-px w-6 bg-[var(--ed-border-strong)]" />
-                      <Icon size={16} className="text-[var(--ed-muted)]" />
                     </div>
                     <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--ed-text)] tracking-tight">
                       {service.title}
@@ -260,8 +245,7 @@ export default function ServicesPage() {
                   </div>
                 </section>
               </EditorialReveal>
-            )
-          })}
+          ))}
         </div>
 
         {/* Bottom Collaboration CTA */}

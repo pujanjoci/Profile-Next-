@@ -8,7 +8,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
-  MapPin,
   Send,
   X,
 } from 'lucide-react'
@@ -146,9 +145,8 @@ export default function PostModal({
                     className="text-sky-500 fill-sky-500 stroke-white dark:stroke-neutral-950"
                   />
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                  <MapPin size={10} />
-                  <span>{post.location}</span>
+                <span className="block text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                  {post.location}
                 </span>
               </div>
             </div>

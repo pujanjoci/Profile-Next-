@@ -1,8 +1,8 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Menu, X, Home, User, FolderGit2, Mail, BookOpen, FileText, Monitor, Quote } from 'lucide-react'
-import { motion, AnimatePresence, LayoutGroup } from 'motion/react'
+import { motion, AnimatePresence } from 'motion/react'
 import { useRouter, usePathname } from 'next/navigation'
 import ThemeToggle from './ThemeToggle'
 
@@ -29,6 +29,9 @@ export default function Header() {
   const [activeSection, setActiveSection] = useState('home')
   const activeSectionRef = useRef('home')
   const clickLockRef = useRef<{ target: string; timeoutId: number } | null>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const indicatorRef = useRef<HTMLSpanElement>(null)
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({})
 
   const clearClickLock = () => {
     if (clickLockRef.current) {
@@ -115,21 +118,64 @@ export default function Header() {
     }
   }, [isHomePage])
 
-  const isItemActive = (item: typeof navItems[0]) => {
-    if (!isHomePage) {
-      if (item.href === pathname) return true
-      if (item.href === `#${pathname.replace('/', '')}`) return true
-      if (pathname.startsWith('/projects') && item.name === 'Projects') return true
-      if (pathname.startsWith('/about') && item.name === 'About') return true
-      if (pathname.startsWith('/contact') && item.name === 'Contact') return true
-      if (pathname.startsWith('/services') && item.name === 'Projects') return true
-      return false
+  const isItemActive = useCallback(
+    (item: (typeof navItems)[number]) => {
+      if (!isHomePage) {
+        if (item.href === pathname) return true
+        if (item.href === `#${pathname.replace('/', '')}`) return true
+        if (pathname.startsWith('/projects') && item.name === 'Projects') return true
+        if (pathname.startsWith('/about') && item.name === 'About') return true
+        if (pathname.startsWith('/contact') && item.name === 'Contact') return true
+        if (pathname.startsWith('/services') && item.name === 'Projects') return true
+        return false
+      }
+
+      if (item.href === '#') return activeSection === 'home'
+      const targetSection = item.href.replace('#', '')
+      return activeSection === targetSection
+    },
+    [activeSection, isHomePage, pathname]
+  )
+
+  const updateIndicator = useCallback(() => {
+    const navEl = navRef.current
+    const indicatorEl = indicatorRef.current
+    if (!navEl || !indicatorEl) return
+
+    const activeItem = navItems.find((item) => isItemActive(item))
+    const activeEl = activeItem ? itemRefs.current[activeItem.name] : null
+    if (!activeEl) {
+      indicatorEl.style.opacity = '0'
+      return
     }
 
-    if (item.href === '#') return activeSection === 'home'
-    const targetSection = item.href.replace('#', '')
-    return activeSection === targetSection
-  }
+    const navRect = navEl.getBoundingClientRect()
+    const itemRect = activeEl.getBoundingClientRect()
+    if (itemRect.width === 0) return
+
+    const left = itemRect.left - navRect.left
+    indicatorEl.style.width = `${itemRect.width}px`
+    indicatorEl.style.transform = `translate3d(${left}px, 0, 0)`
+    indicatorEl.style.opacity = '1'
+  }, [isItemActive])
+
+  useEffect(() => {
+    const rafId = window.requestAnimationFrame(updateIndicator)
+    const navEl = navRef.current
+    let resizeObserver: ResizeObserver | null = null
+
+    if (navEl && typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(updateIndicator)
+      resizeObserver.observe(navEl)
+    }
+
+    window.addEventListener('resize', updateIndicator, { passive: true })
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      resizeObserver?.disconnect()
+      window.removeEventListener('resize', updateIndicator)
+    }
+  }, [updateIndicator, showIcons])
 
   // Smooth scroll function
   const smoothScroll = (targetId: string | null) => {
@@ -259,73 +305,54 @@ export default function Header() {
 
           {/* Desktop Floating Navigation Pill */}
           <div className="hidden md:block pointer-events-auto">
-            <LayoutGroup id="desktop-nav">
-              <motion.nav
-                layout
-                className="flex items-center gap-1 border border-slate-200/80 dark:border-white/10 rounded-full p-1.5 bg-white/80 dark:bg-neutral-900/80 backdrop-blur-2xl shadow-xl shadow-slate-900/5 dark:shadow-black/40"
-                initial={false}
-                animate={{ minWidth: showIcons ? '280px' : '520px' }}
-                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              >
-                {navItems.map((item) => {
-                  const isActive = isItemActive(item)
-                  const resolvedHref = item.isRoute
-                    ? item.href
-                    : isHomePage
-                      ? item.href
-                      : `/${item.href === '#' ? '' : item.href}`
+            <nav
+              ref={navRef}
+              className={`relative flex items-center gap-1 border border-slate-200/80 dark:border-white/10 rounded-full p-1.5 bg-white/85 dark:bg-neutral-900/85 backdrop-blur-md shadow-xl shadow-slate-900/5 dark:shadow-black/40 transition-[min-width] duration-300 ease-out ${
+                showIcons ? 'min-w-[280px]' : 'min-w-[520px]'
+              }`}
+            >
+              <span
+                ref={indicatorRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 rounded-full bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/30 shadow-sm opacity-0 transition-[transform,width,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              />
 
-                  return (
-                    <a
-                      key={item.name}
-                      href={resolvedHref}
-                      onClick={(e) => handleNavClick(e, item.href, item.isRoute, item.isExternal)}
-                      target={item.isExternal ? "_blank" : undefined}
-                      rel={item.isExternal ? "noopener noreferrer" : undefined}
-                      className={`relative px-2.5 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold tracking-tight transition-colors flex items-center justify-center min-w-[56px] sm:min-w-[64px] lg:min-w-[72px] cursor-pointer rounded-full ${
-                        isActive 
-                          ? 'text-purple-500 dark:text-purple-400 font-extrabold' 
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
-                      }`}
-                    >
-                      {isActive && (
-                        <motion.span
-                          layoutId="activeNavBackground"
-                          className="absolute inset-0 bg-purple-500/10 dark:bg-purple-500/15 border border-purple-500/30 rounded-full -z-10 shadow-sm"
-                          transition={{ type: "spring", stiffness: 550, damping: 42, mass: 0.5 }}
-                        />
-                      )}
-                      <AnimatePresence mode="popLayout" initial={false}>
-                        {showIcons ? (
-                          <motion.div
-                            key="icon"
-                            initial={{ opacity: 0, scale: 0.5, y: 8 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.5, y: -8 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                            className="flex items-center justify-center"
-                          >
-                            <item.icon className="w-4 h-4" />
-                            <span className="sr-only">{item.name}</span>
-                          </motion.div>
-                        ) : (
-                          <motion.span
-                            key="text"
-                            initial={{ opacity: 0, scale: 0.9, y: -8 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.9, y: 8 }}
-                            transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                            className="whitespace-nowrap"
-                          >
-                            {item.name}
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </a>
-                  )
-                })}
-              </motion.nav>
-            </LayoutGroup>
+              {navItems.map((item) => {
+                const isActive = isItemActive(item)
+                const resolvedHref = item.isRoute
+                  ? item.href
+                  : isHomePage
+                    ? item.href
+                    : `/${item.href === '#' ? '' : item.href}`
+
+                return (
+                  <a
+                    key={item.name}
+                    ref={(el) => {
+                      itemRefs.current[item.name] = el
+                    }}
+                    href={resolvedHref}
+                    onClick={(e) => handleNavClick(e, item.href, item.isRoute, item.isExternal)}
+                    target={item.isExternal ? "_blank" : undefined}
+                    rel={item.isExternal ? "noopener noreferrer" : undefined}
+                    className={`relative z-10 px-2.5 sm:px-3.5 lg:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-bold tracking-tight transition-colors flex items-center justify-center min-w-[56px] sm:min-w-[64px] lg:min-w-[72px] cursor-pointer rounded-full ${
+                      isActive 
+                        ? 'text-purple-500 dark:text-purple-400 font-extrabold' 
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white'
+                    }`}
+                  >
+                    {showIcons ? (
+                      <span className="flex items-center justify-center">
+                        <item.icon className="w-4 h-4" />
+                        <span className="sr-only">{item.name}</span>
+                      </span>
+                    ) : (
+                      <span className="whitespace-nowrap">{item.name}</span>
+                    )}
+                  </a>
+                )
+              })}
+            </nav>
           </div>
 
           <div className="hidden md:block pointer-events-auto absolute right-6 sm:right-8 lg:right-12">
@@ -373,7 +400,7 @@ export default function Header() {
             initial="closed"
             animate="open"
             exit="closed"
-            className="fixed inset-0 z-[45] bg-white/95 dark:bg-neutral-950/95 backdrop-blur-2xl flex flex-col justify-center items-center pointer-events-auto"
+            className="fixed inset-0 z-[45] bg-white/95 dark:bg-neutral-950/95 backdrop-blur-md flex flex-col justify-center items-center pointer-events-auto"
           >
             <ul className="flex flex-col items-center space-y-6">
               {navItems.map((item) => {

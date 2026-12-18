@@ -6,13 +6,8 @@ import Link from 'next/link'
 import {
   ArrowUpRight,
   ExternalLink,
-  FolderOpen,
-  Grid2X2,
   Heart,
-  Image as ImageIcon,
-  LayoutGrid,
   Search,
-  Sparkles,
   X,
 } from 'lucide-react'
 import { projects, type Category, type Project } from '@/app/data/projects'
@@ -178,18 +173,13 @@ export default function GooglePhotosProjects() {
     <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-24 pb-20">
       {/* Top Google Photos Search & View Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-neutral-200 dark:border-neutral-800">
-        <div className="flex items-center gap-3 shrink-0">
-          <div className="h-9 w-9 rounded-xl bg-[#F0F4F9] dark:bg-[#1E1F20] flex items-center justify-center">
-            <ImageIcon size={18} className="text-[#0B57D0] dark:text-[#A8C7FA]" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
-              Projects
-            </h1>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400">
-              {projects.length} works across web apps, sites, games &amp; design
-            </p>
-          </div>
+        <div className="shrink-0">
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-white">
+            Projects
+          </h1>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400">
+            {projects.length} works across web apps, sites, games &amp; design
+          </p>
         </div>
 
         {/* Pill Search Bar */}
@@ -236,27 +226,25 @@ export default function GooglePhotosProjects() {
               type="button"
               onClick={() => setDensity('cozy')}
               aria-label="Cozy grid"
-              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 density === 'cozy'
                   ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400'
               }`}
             >
-              <Grid2X2 size={13} />
-              <span>Cozy</span>
+              Cozy
             </button>
             <button
               type="button"
               onClick={() => setDensity('compact')}
               aria-label="Compact grid"
-              className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+              className={`px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 density === 'compact'
                   ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400'
               }`}
             >
-              <LayoutGrid size={13} />
-              <span>Compact</span>
+              Compact
             </button>
           </div>
         </div>
@@ -310,10 +298,7 @@ export default function GooglePhotosProjects() {
               onClick={() => setActiveFilter('all')}
               className={navPillClass(activeFilter === 'all')}
             >
-              <span className="inline-flex items-center gap-3">
-                <ImageIcon size={17} />
-                <span>All Projects</span>
-              </span>
+              <span>All Projects</span>
               <span className="text-xs opacity-75">{projects.length}</span>
             </button>
 
@@ -322,10 +307,7 @@ export default function GooglePhotosProjects() {
               onClick={() => setActiveFilter('albums')}
               className={navPillClass(activeFilter === 'albums')}
             >
-              <span className="inline-flex items-center gap-3">
-                <FolderOpen size={17} />
-                <span>Albums</span>
-              </span>
+              <span>Albums</span>
               <span className="text-xs opacity-75">{albums.length}</span>
             </button>
 
@@ -334,10 +316,7 @@ export default function GooglePhotosProjects() {
               onClick={() => setActiveFilter('favorites')}
               className={navPillClass(activeFilter === 'favorites')}
             >
-              <span className="inline-flex items-center gap-3">
-                <Heart size={17} />
-                <span>Favorites</span>
-              </span>
+              <span>Favorites</span>
               <span className="text-xs opacity-75">{favoriteTitles.size}</span>
             </button>
           </div>
@@ -365,10 +344,9 @@ export default function GooglePhotosProjects() {
           {/* Memories Highlight Strip */}
           {activeFilter === 'all' && !searchQuery.trim() && (
             <section aria-label="Featured highlights" className="space-y-3">
-              <div className="flex items-center gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-200">
-                <Sparkles size={15} className="text-[#0B57D0] dark:text-[#A8C7FA]" />
-                <span>Highlights</span>
-              </div>
+              <p className="text-sm font-medium text-neutral-800 dark:text-neutral-200">
+                Highlights
+              </p>
 
               <div className="flex items-center gap-3 overflow-x-auto pb-2">
                 {memories.map((project) => (

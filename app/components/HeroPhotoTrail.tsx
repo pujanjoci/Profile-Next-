@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useCallback, useMemo, type RefObject } from 'react'
+import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react'
 import ImageTrail, { ImageTrailItem } from '@/components/fancy/image/image-trail'
 import { GALLERY_POSTS, type GalleryPost } from '@/app/data/gallery'
 
@@ -36,8 +36,43 @@ interface HeroPhotoTrailProps {
 /**
  * Renders @fancy/image-trail strictly inside the Hero section and outside the
  * invisible central showcase exclusion circle (no visible line is drawn).
+ * Defers mounting trail nodes until browser idle or first pointer move so
+ * initial Hero LCP paint stays uncontested.
  */
 export default function HeroPhotoTrail({ containerRef }: HeroPhotoTrailProps) {
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    let activated = false
+    const activate = () => {
+      if (activated) return
+      activated = true
+      setReady(true)
+    }
+
+    const onFirstPointer = (e: PointerEvent) => {
+      if (e.pointerType !== 'touch') activate()
+    }
+    window.addEventListener('pointermove', onFirstPointer, {
+      passive: true,
+      once: true,
+    })
+
+    if (typeof window.requestIdleCallback === 'function') {
+      const idleId = window.requestIdleCallback(activate, { timeout: 900 })
+      return () => {
+        window.removeEventListener('pointermove', onFirstPointer)
+        window.cancelIdleCallback(idleId)
+      }
+    }
+
+    const timerId = window.setTimeout(activate, 900)
+    return () => {
+      window.removeEventListener('pointermove', onFirstPointer)
+      window.clearTimeout(timerId)
+    }
+  }, [])
+
   const shouldTrigger = useCallback((x: number, y: number, rect: DOMRect) => {
     if (rect.width < 480) return false
     const cx = rect.width * 0.5
@@ -72,6 +107,8 @@ export default function HeroPhotoTrail({ containerRef }: HeroPhotoTrailProps) {
     }),
     []
   )
+
+  if (!ready) return null
 
   return (
     <div
